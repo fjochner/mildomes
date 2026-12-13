@@ -288,6 +288,59 @@ h3.sub{font-size:16px;color:var(--mut);font-weight:500;display:flex;gap:8px;alig
 <style>#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:15px}@media(max-width:899px){#toast{bottom:calc(140px + env(safe-area-inset-bottom))}}</style>
 <div id="toast" class="hide" role="status"></div>
 
+<!-- REVISAR PEDIDO (admin) -->
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:24px;padding:4px;gap:4px}
+.seg button{background:none;border-radius:20px}
+.seg button[aria-pressed=true]{background:var(--rb);color:#fff}
+.rl{display:grid;grid-template-columns:auto 44px minmax(0,1fr) 92px;gap:10px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px}
+.rl.off{opacity:.5}
+.rl .ck{width:24px;height:24px;min-height:24px;accent-color:#c43f48}
+.rl .th{width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--bg)}
+.rl .th img,.rl .th svg{width:100%;height:100%;object-fit:contain;display:block}
+.rl b{font-size:15px;font-weight:500;display:block;line-height:1.25}
+.rl small{color:var(--mut);font-size:13px}
+.rl input[type=number]{text-align:center;padding:0 4px}
+.rmk{font-size:13px;color:var(--mut)}
+#rev .foot{display:grid;justify-content:stretch;gap:8px}#rev .foot .go{white-space:normal}
+#rev .body{overflow-x:hidden}
+</style>
+<div class="sheet hide" id="rev" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="pane" style="width:min(560px,100%)">
+    <div class="top"><i class="grab" aria-hidden="true"></i><div><span class="code" style="color:#fff;opacity:.85" id="rCli"></span><h2 id="rTitle"></h2></div><button data-close>Cerrar</button></div>
+    <div class="body" id="rBody"></div>
+    <div class="foot"><span id="rSum" class="mut"></span><button class="go" id="rOk">Confirmar y generar remito</button></div>
+  </div>
+</div>
+
+<!-- REMITO -->
+<style>
+.rem{background:#fff;color:#111;border-radius:6px;padding:18px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.rem .rh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid #111;border-bottom:0;padding:10px}
+.rem .rh img{height:44px}
+.rem .rh h3{font-size:18px;margin:0}
+.rem .rh .n{font:700 14px "Ubuntu Mono",monospace;text-align:right}
+.rem .rc{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1.5px solid #111;border-bottom:0}
+.rem .rc div{padding:6px 10px}.rem .rc div+div{border-left:1.5px solid #111}
+.rem .rc span{display:block;font-size:11px;color:#555}
+.rem table{border-collapse:collapse;width:100%;background:#fff;border-radius:0;font-size:13px}
+.rem th,.rem td{border:1.5px solid #111;padding:5px 6px;color:#111}
+.rem th{font-size:11px;font-weight:700;text-align:center;background:#f1f1f1}
+.rem td.r{text-align:right;white-space:nowrap}.rem td.c{text-align:center}
+.rem tfoot td{font-weight:700}
+.rem .pend{margin-top:12px;border:1.5px dashed #c43f48;border-radius:6px;padding:8px 10px;color:#7a1f25;font-size:13px}
+.rem .pend b{display:block;margin-bottom:2px}
+.rbtn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.rbtn a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:22px;background:#1f8f4e;color:#fff;text-decoration:none;font-weight:500;padding:0 14px;text-align:center}
+@media print{body>*:not(#remD){display:none!important}#remD{position:static;background:none}#remD .pane{box-shadow:none;max-height:none;width:100%!important;border-radius:0}#remD .top,#remD .foot,#remD .rbtn,#remD .mut{display:none!important}#remD .body{overflow:visible;padding:0}.rem{box-shadow:none}}
+</style>
+<div class="sheet hide" id="remD" role="dialog" aria-modal="true" aria-labelledby="remTitle">
+  <div class="pane" style="width:min(620px,100%)">
+    <div class="top"><i class="grab" aria-hidden="true"></i><h2 id="remTitle">remito</h2><button data-close>Cerrar</button></div>
+    <div class="body" id="remBody"></div>
+  </div>
+</div>
+
 <!-- OTRAS VISTAS -->
 <style>
 table{border-collapse:collapse;width:100%;background:var(--card);border-radius:18px;overflow:hidden}
@@ -337,7 +390,11 @@ const money=n=>'$ '+Math.round(n).toLocaleString('es-AR');
 
 // Artículos de la planilla (precios viejos)
 const RAW=[['MD00','Llavero Mapa',1800],['MD01','Llavero Camiseta Destapador',2000],['MD02','Llavero Pareja de Tango',1800],['MD03','Llavero Rectangular Destapador',2000],['MD04','Llavero Redondo Destapador',1500],['MD05','Llavero Copa Libertadores',2000],['MD06','Llavero Ruta 40',1800],['MD07','Llavero Mafalda',1800],['MD08','Llavero Rectangular',1800],['MD09','Llavero Llave Doble Faz',1800],['MD10','Llavero Redondo Doble Faz',1800],['MD11','Llavero Camiseta Doble Faz',1800],['MD12','Llavero Chapita ID Doble Faz',1800],['MD13','Llavero Mate',1500],['MD14','Llavero Copita del Mundo',1700],['MD15','Llavero Cortauñas Destapador',1800],['MD16','Llavero Tira Cuero con Dome',1500],['MD17','Llavero Tira Cuero con Aplique',1500],['MD18','Llavero Tapita Destapador',2000],['MD40','Imán Mapa',1800],['MD41','Imán Camiseta Destapador',2000],['MD42','Imán Pareja de Tango',1800],['MD43','Imán Rectangular Destapador',2000],['MD44','Imán Redondo Destapador',1500],['MD45','Imán Copa Libertadores',2500],['MD46','Imán Ruta 40',2000],['MD47','Imán Mafalda',1800],['MD48','Imán Rectangular Grande',2000],['MD49','Imán Rectangular Mediano',1600],['MD50','Imán Rectangular Mini',800],['MD51','Imán Redondo',1100],['MD52','Imán Esquina Caminito',3000],['MD53','Imán Botella Destapador',2500],['MD80','Vasito Shot (tequilero)',1500],['MD81','Encendedor tipo Zippo',4500]];
-const cat=c=>{const n=+c.slice(2);return n<40?'Llaveros':n<80?'Imanes':'Otros'};
+// Precios de la hoja "Remito PN" del Excel MildomesDigital
+const PN={MD00:2000,MD01:2500,MD02:5000,MD03:2300,MD04:1650,MD05:2200,MD06:2300,MD07:2000,MD08:2300,MD09:2300,MD10:2100,MD11:2000,MD12:2500,MD13:1650,MD14:1900,MD15:2000,MD16:1650,MD17:1650,MD18:2800,MD40:2200,MD41:2500,MD42:5000,MD43:2300,MD44:1650,MD45:2700,MD46:2300,MD47:2500,MD48:2700,MD49:2000,MD50:1000,MD51:1300,MD52:5000,MD53:3400,MD80:1500,MD81:5000,MD90:3500};
+RAW.push(['MD90','Llavero Inicial',3500]);
+for(const r of RAW)r[2]=PN[r[0]]??r[2];
+const cat=c=>{const n=+c.slice(2);return n<40||n===90?'Llaveros':n<80?'Imanes':'Otros'};
 
 // Diseños de ejemplo (se reemplazan por los reales)
 const DIS=[['obelisco','Obelisco'],['caminito','Caminito'],['mate','Mate'],['cordillera','Cordillera'],['cataratas','Cataratas'],['sol','Sol de Mayo'],['cactus','Norte'],['ballena','Patagonia']];
@@ -378,6 +435,8 @@ if(!S||!S.prods)S=seed();
 for(const u of [{id:'u3',user:'pietroochner@gmail.com',pass:'Pity912',nombre:'Pietro Ochner',rol:'cliente',puntos:0,disenos:[]},{id:'u4',user:'paul@gmail.com',pass:'Paul912',nombre:'Pablo Ochner',rol:'cliente',puntos:0,disenos:[]}])
   if(!S.users.some(x=>x.user===u.user))S.users.push(u);
 if(!S.cfg.whatsapp)S.cfg.whatsapp='5491154169683';
+if(S.pv!==2){for(const p of S.prods)if(PN[p.cod])p.pre=PN[p.cod];if(!S.prods.some(p=>p.cod==='MD90'))S.prods.push({cod:'MD90',nom:'Llavero Inicial',pre:3500,cat:'Llaveros',x2:false,activo:true});S.pv=2}
+S.nRemito=S.nRemito||0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar: el navegador se quedó sin espacio')}};
 
 let pbusca='',me=null,view='catalogo',modo='Surtido',filtro='Todos',busca='',canjePts=0,sheetP=null,sheetQ={};
@@ -455,12 +514,13 @@ function vDisenos(){
    <label class="own" for="upPage"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>Subir diseño</span><small class="mut">PNG o JPG</small><input id="upPage" type="file" accept="image/*"></label></div>`;
 }
 function ocard(o,adm){
-  const pts=o.estado==='Cancelado'?'':o.estado==='Pendiente'?`+${o.gana} pts a confirmar`:`+${o.gana} pts`;
+  const pts=o.estado==='Cancelado'?'':o.estado==='Pendiente'?`+${o.gana} pts a confirmar`:`+${o.gana} pts`;const tot=o.remito?o.remito.total:o.total;
   return `<article class="oc"><div class="hd"><b>#${o.n}</b><span class="st ${o.estado}">${o.estado}</span></div>
   <div class="mut">${adm?esc(usr(o.uid)?.nombre||'?')+' · ':''}${fecha(o.fecha)} · ${o.modo}</div>
   <div class="its">${o.items.map(i=>`<span class="mini"><i>${thumb(i.did,o.uid)}</i>${i.q} × ${esc(adm?i.cod:i.nom)} · ${esc(i.d)}</span>`).join('')}</div>
-  <div class="ft"><div>${o.desc?`<span class="mut">−${money(o.desc)} con ${o.canje} pts</span><br>`:''}<strong>${money(o.total)}</strong></div><span class="mut">${pts}</span></div>
-  ${adm&&o.estado==='Pendiente'?`<div class="act"><button class="go" data-conf="${o.n}">Confirmar</button><button data-canc="${o.n}" style="background:var(--bg)">Cancelar</button></div>`:''}
+  <div class="ft"><div>${o.desc?`<span class="mut">−${money(o.desc)} con ${o.canje} pts</span><br>`:''}<strong>${money(tot)}</strong>${o.remito&&o.remito.total!==o.total?`<br><span class="mut">pedido: ${money(o.total)}</span>`:''}</div><span class="mut">${pts}</span></div>
+  ${o.remito?`<div class="rmk">${o.remito.completo?'Entrega completa':'Entrega incompleta'} · remito N° ${String(o.remito.n).padStart(4,'0')}</div><div class="act"><button data-rem="${o.n}" style="background:var(--cream);color:var(--creamink)">Ver remito</button></div>`:''}
+  ${adm&&o.estado==='Pendiente'?`<div class="act"><button class="go" data-conf="${o.n}">Revisar y confirmar</button><button data-canc="${o.n}" style="background:var(--bg)">Cancelar</button></div>`:''}
   ${adm&&o.estado==='Confirmado'?`<div class="act"><button data-entr="${o.n}" style="background:var(--bg)">Marcar entregado</button></div>`:''}</article>`;
 }
 function vPedidos(){
@@ -489,7 +549,7 @@ function vAPedidos(){
 function vAClientes(){
   const cs=S.users.filter(u=>u.rol==='cliente');
   return `<div class="ttl"><h1>clientes</h1><span class="mut">Clientes de ejemplo</span></div>
-  <div class="olist">${cs.map(u=>{const os=S.orders.filter(o=>o.uid===u.id&&o.estado!=='Cancelado');return `<article class="oc"><div class="hd"><b>${esc(u.nombre)}</b><span class="ficha" style="min-height:32px"><i>pts</i>${u.puntos}</span></div><div class="mut">${esc(u.user)} · ${os.length} pedidos · ${money(os.reduce((a,o)=>a+o.total,0))} · ${(u.disenos||[]).length} diseños propios</div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="aj-${u.id}" type="number" inputmode="numeric" value="0" aria-label="Puntos a sumar o restar a ${esc(u.nombre)}"><button class="go" data-aj="${u.id}">Ajustar puntos</button></div></article>`}).join('')}</div>
+  <div class="olist">${cs.map(u=>{const os=S.orders.filter(o=>o.uid===u.id&&o.estado!=='Cancelado');return `<article class="oc"><div class="hd"><b>${esc(u.nombre)}</b><span class="ficha" style="min-height:32px"><i>pts</i>${u.puntos}</span></div><div class="mut">${esc(u.user)} · ${os.length} pedidos · ${money(os.reduce((a,o)=>a+o.total,0))} · ${(u.disenos||[]).length} diseños propios</div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="aj-${u.id}" type="number" inputmode="numeric" value="0" aria-label="Puntos a sumar o restar a ${esc(u.nombre)}"><button class="go" data-aj="${u.id}">Ajustar puntos</button></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="tel-${u.id}" type="tel" inputmode="tel" placeholder="WhatsApp del cliente, ej. 1155556666" value="${esc(u.tel||'')}" aria-label="WhatsApp de ${esc(u.nombre)}"><button data-tel="${u.id}" style="background:var(--bg)">Guardar</button></div></article>`}).join('')}</div>
   <div class="box" style="margin-top:28px;max-width:700px"><h2 style="font-size:22px;text-transform:lowercase">dar de alta un cliente</h2><div class="two"><div><label for="nNom">Nombre del comercio</label><input id="nNom"></div><div><label for="nUser">Usuario o correo</label><input id="nUser"></div><div><label for="nPass">Contraseña inicial</label><input id="nPass"></div></div><button class="go" id="nAdd" style="justify-self:start">Crear cliente</button></div>`;
 }
 function vAProductos(){
@@ -515,7 +575,7 @@ function vAPuntos(){
 // ---------- personalizado: hoja de diseños ----------
 function openSheet(cod){sheetP=prod(cod);sheetQ={};sheetCat='';renderSheet();openDlg('#sheet');$('#sClose').focus()}
 function openDlg(id){$(id).classList.remove('hide');document.body.classList.add('lock')}
-function closeDlg(){$('#sheet').classList.add('hide');$('#drawer').classList.add('hide');document.body.classList.remove('lock')}
+function closeDlg(){for(const x of ['#sheet','#drawer','#rev','#remD'])$(x).classList.add('hide');document.body.classList.remove('lock')}
 function openCart(){renderCart();openDlg('#drawer');$('#dClose').focus()}
 let sheetCat='';
 const UP=`<label class="own" for="upSheet"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>Subir diseño</span><small class="mut">PNG o JPG</small><input id="upSheet" type="file" accept="image/*"></label>`;
@@ -562,6 +622,69 @@ function upload(file,cb){
     const d={id:'own:'+Date.now(),n:file.name.replace(/\.[^.]+$/,'').slice(0,40)||'Mi diseño',img};
     (me.disenos||(me.disenos=[])).push(d);save();toast('Diseño guardado en tu perfil');cb(d)};im.src=r.result};r.readAsDataURL(file);
 }
+
+// ---------- revisar pedido, entrega completa o incompleta ----------
+let rev=null;
+function openRev(n){
+  const o=S.orders.find(x=>x.n===n);
+  rev={o,completo:true,lines:o.items.map(i=>({va:true,q:i.q}))};
+  $('#rCli').textContent=usr(o.uid)?.nombre||'';$('#rTitle').textContent=`pedido #${o.n}`;
+  renderRev();openDlg('#rev');
+}
+function revCalc(){
+  const o=rev.o,its=o.items.map((i,k)=>({...i,q:rev.completo?i.q:(rev.lines[k].va?Math.min(i.q,rev.lines[k].q):0)})).filter(i=>i.q>0);
+  const sub=its.reduce((a,i)=>a+i.pre*i.q,0),desc=Math.min(o.desc,sub),total=sub-desc;
+  const gana=o.total?Math.floor(o.gana*total/o.total):0;
+  return {its,sub,desc,total,gana};
+}
+function renderRev(){
+  const o=rev.o,c=rev.completo;
+  $('#rBody').innerHTML=`<div class="seg" role="group" aria-label="Tipo de entrega"><button data-comp="1" aria-pressed="${c}">Completo</button><button data-comp="0" aria-pressed="${!c}">Incompleto</button></div>
+  <p class="mut" style="margin:0">${c?'Se entrega todo lo pedido.':'Destildá lo que no va y corregí las cantidades de lo que va en parte.'}</p>
+  ${o.items.map((i,k)=>{const l=rev.lines[k],on=c||l.va;return `<div class="rl${on?'':' off'}"><input class="ck" type="checkbox" data-rva="${k}" ${on?'checked':''} ${c?'disabled':''} aria-label="Va ${esc(i.nom)}"><span class="th">${thumb(i.did,o.uid)}</span><span><b>${esc(i.nom)}</b><small>${esc(i.cod)} · ${esc(i.d)} · pidió ${i.q}</small></span><input type="number" inputmode="numeric" min="0" max="${i.q}" data-rq="${k}" value="${c?i.q:(l.va?l.q:0)}" ${c||!l.va?'disabled':''} aria-label="Cantidad que va de ${esc(i.nom)}"></div>`}).join('')}`;
+  const r=revCalc();
+  $('#rSum').innerHTML=`Va: <b>${money(r.total)}</b> · +${r.gana} pts`;
+  $('#rOk').disabled=!r.its.length;
+}
+function confirmRev(){
+  const o=rev.o,r=revCalc(),u=usr(o.uid);
+  const falt=o.items.map((i,k)=>{const va=r.its.find(x=>x.cod===i.cod&&x.did===i.did)?.q||0;return {...i,q:i.q-va}}).filter(i=>i.q>0);
+  S.nRemito++;
+  o.remito={n:S.nRemito,fecha:hoy(),completo:!falt.length,items:r.its,falt,sub:r.sub,desc:r.desc,total:r.total};
+  o.gana=r.gana;o.estado='Confirmado';
+  u.puntos+=r.gana;
+  if(o.canje&&r.desc<o.desc){const dev=Math.round((o.desc-r.desc)/S.cfg.valorPunto);u.puntos+=dev}
+  save();closeDlg();render();toast(`Pedido #${o.n} confirmado: +${r.gana} puntos`);openRemito(o.n);
+}
+// ---------- remito ----------
+const r4=n=>String(n).padStart(4,'0');
+function remitoTxt(o){
+  const r=o.remito,u=usr(o.uid);
+  return `*MILDOMES · Remito N° ${r4(r.n)}*\nCliente: ${u?.nombre}\nFecha: ${fecha(r.fecha)} · Pedido #${o.n}\n\n`+r.items.map(i=>`${i.q} x ${i.cod} ${i.nom}${i.d&&i.d!=='Surtido'?' · '+i.d:i.d==='Surtido'?' (surtido)':''} — ${money(i.pre)} = ${money(i.pre*i.q)}`).join('\n')+(r.desc?`\nDescuento por puntos: -${money(r.desc)}`:'')+`\n*TOTAL: ${money(r.total)}*`+(r.falt.length?`\n\nNo incluido en esta entrega:\n`+r.falt.map(i=>`- ${i.q} x ${i.cod} ${i.nom} · ${i.d}`).join('\n'):'')+`\n\nSumaste ${o.gana} puntos. ¡Gracias!`;
+}
+function openRemito(n){
+  const o=S.orders.find(x=>x.n===n),r=o.remito,u=usr(o.uid),adm=me.rol==='admin';
+  $('#remTitle').textContent=`remito N° ${r4(r.n)}`;
+  const tel=u?.tel?('549'+u.tel.replace(/^0|^54|^9/g,'').replace(/^15/,'')):'';
+  $('#remBody').innerHTML=`<div class="rem">
+   <div class="rh"><img src="logo-red.png" alt="Mildomes"><h3>Remito</h3><div class="n">N° ${r4(r.n)}<br><span style="font-weight:400;font-size:12px">Pedido #${o.n}</span></div></div>
+   <div class="rc"><div><span>Cliente:</span>${esc(u?.nombre||'')}</div><div><span>Fecha:</span>${fecha(r.fecha)}</div></div>
+   <table><thead><tr><th>Cantidad</th><th>Código</th><th>Detalle</th><th>Parcial</th><th>Importe</th></tr></thead>
+   <tbody>${r.items.map(i=>`<tr><td class="c">${i.q}</td><td class="c">${esc(i.cod)}</td><td>${esc(i.nom)}${i.d?` · ${esc(i.d)}`:''}</td><td class="r">${money(i.pre)}</td><td class="r">${money(i.pre*i.q)}</td></tr>`).join('')}</tbody>
+   <tfoot>${r.desc?`<tr><td colspan="4" class="r">Subtotal</td><td class="r">${money(r.sub)}</td></tr><tr><td colspan="4" class="r">Descuento por puntos</td><td class="r">−${money(r.desc)}</td></tr>`:''}<tr><td colspan="4" class="r">TOTAL</td><td class="r">${money(r.total)}</td></tr></tfoot></table>
+   ${r.falt.length?`<div class="pend"><b>Entrega incompleta · no incluido:</b>${r.falt.map(i=>`${i.q} × ${esc(i.cod)} ${esc(i.nom)} · ${esc(i.d)}`).join('<br>')}</div>`:''}
+  </div>
+  <div class="rbtn">${adm?`<a href="https://wa.me/${tel}?text=${encodeURIComponent(remitoTxt(o))}" target="_blank" rel="noopener">Enviar al cliente por WhatsApp</a>`:''}<button id="remCopy" style="background:var(--card)">Copiar remito</button><button id="remPrint" style="background:var(--card)">Imprimir o guardar PDF</button></div>
+  ${adm&&!tel?`<p class="mut" style="margin:0">Este cliente no tiene WhatsApp cargado: al enviar vas a elegir el contacto. Cargalo en Clientes para que vaya directo.</p>`:''}
+  ${adm?'<p class="mut" style="margin:0">El cliente también ve este remito en "Mis pedidos".</p>':''}`;
+  $('#remCopy').onclick=async()=>{try{await navigator.clipboard.writeText(remitoTxt(o).replace(/\*/g,''));toast('Remito copiado')}catch(e){toast('No se pudo copiar')}};
+  $('#remPrint').onclick=()=>{try{window.print()}catch(e){toast('Imprimí desde el sitio publicado')}};
+  openDlg('#remD');
+}
+$('#rev').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.comp){rev.completo=t.dataset.comp==='1';renderRev()}});
+$('#rev').addEventListener('change',e=>{const d=e.target.dataset;if(d.rva){rev.lines[d.rva].va=e.target.checked;renderRev()}if(d.rq){const i=rev.o.items[d.rq];rev.lines[d.rq].q=Math.max(0,Math.min(i.q,parseInt(e.target.value)||0));renderRev()}});
+$('#rOk').onclick=confirmRev;
+for(const id of ['#rev','#remD']){$(id).addEventListener('click',e=>{if(e.target===$(id)||e.target.closest('[data-close]'))closeDlg()})}
 
 // ---------- carrito ----------
 function renderCart(){
@@ -643,9 +766,11 @@ $('#app').addEventListener('click',e=>{
     save();renderHeader();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}return toast(`Agregaste ${q} × ${p.nom} (surtido)`)}
   if(d.deld){me.disenos=me.disenos.filter(x=>x.id!==d.deld);save();render();return toast('Diseño borrado')}
   const ord=n=>S.orders.find(o=>o.n==n);
-  if(d.conf){const o=ord(d.conf);o.estado='Confirmado';usr(o.uid).puntos+=o.gana;save();render();return toast(`Pedido #${o.n} confirmado: +${o.gana} puntos`)}
+  if(d.conf)return openRev(+d.conf);
+  if(d.rem)return openRemito(+d.rem);
   if(d.canc){const o=ord(d.canc);o.estado='Cancelado';usr(o.uid).puntos+=o.canje;save();render();return toast(`Pedido #${o.n} cancelado`)}
   if(d.entr){ord(d.entr).estado='Entregado';save();return render()}
+  if(d.tel){const u=usr(d.tel);u.tel=$('#tel-'+d.tel).value.replace(/\D/g,'');save();return toast(u.tel?`WhatsApp de ${u.nombre} guardado`:'WhatsApp borrado')}
   if(d.aj){const v=parseInt($('#aj-'+d.aj).value)||0,u=usr(d.aj);u.puntos=Math.max(0,u.puntos+v);save();render();return toast(`${u.nombre}: ${u.puntos} puntos`)}
   if(t.id==='nAdd'){const nom=$('#nNom').value.trim(),us=$('#nUser').value.trim().toLowerCase(),pw=$('#nPass').value;
     if(!nom||!us||!pw)return toast('Completá los tres datos');if(S.users.some(u=>u.user===us))return toast('Ese usuario ya existe');
