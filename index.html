@@ -375,7 +375,7 @@ const seed=()=>({
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.prods)S=seed();
 // cuentas agregadas después: se suman también en navegadores que ya tenían datos guardados
-for(const u of [{id:'u3',user:'pietroochner@gmail.com',pass:'Pity912',nombre:'Pietro Ochner',rol:'cliente',puntos:0,disenos:[]}])
+for(const u of [{id:'u3',user:'pietroochner@gmail.com',pass:'Pity912',nombre:'Pietro Ochner',rol:'cliente',puntos:0,disenos:[]},{id:'u4',user:'paul@gmail.com',pass:'Paul912',nombre:'Pablo Ochner',rol:'cliente',puntos:0,disenos:[]}])
   if(!S.users.some(x=>x.user===u.user))S.users.push(u);
 if(!S.cfg.whatsapp)S.cfg.whatsapp='5491154169683';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar: el navegador se quedó sin espacio')}};
