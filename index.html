@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c43f48">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Mildomes pedidos mayoristas</title>
+<meta name="claude:search" content="Portal de pedidos mayoristas de Mildomes, artículos regionales: llaveros, imanes y souvenirs. Los clientes ingresan, piden surtido o personalizado eligiendo diseños de a uno, suben su propio diseño y suman puntos canjeables por descuentos. Incluye panel para confirmar pedidos, actualizar precios y ajustar reglas de puntos. Estética de etiquetas colgantes en rojo y gris, inspirada en las curvas del logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f2,#171314);--card:light-dark(#ffffff,#221c1d);--ink:light-dark(#231d1e,#f4eeee);--mut:light-dark(#655c5d,#b8adae);--line:light-dark(#e3dcdb,#3a3031);--red:light-dark(#c43f48,#ea6b73);--rb:#c43f48;--rd:#9d2c34;--cream:light-dark(#fbe9d2,#3b2a1b);--creamink:light-dark(#6d3f0c,#f5cf9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Ubuntu,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden}
+button{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{transform:scale(.97)}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;min-height:44px;padding:0 18px;border-radius:22px;background:var(--card);font-weight:500}
+.go{background:var(--rb);color:#fff}
+.go:hover{background:var(--rd)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+.hide{display:none!important}
+.mut{color:var(--mut);font-size:14px}
+.code{font:700 13px/1 "Ubuntu Mono",monospace;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- INGRESO: campo rojo con los arcos del logo, formulario como etiqueta colgante -->
+<style>
+#login{min-height:100vh;background:var(--rb);color:#fff;position:relative;overflow:hidden;display:grid;place-items:center;padding:48px 16px}
+.arch{position:absolute;border:clamp(40px,7vw,90px) solid rgba(255,255,255,.09);border-bottom:0;border-radius:999px 999px 0 0}
+.a1{width:62vw;height:70vh;left:-12vw;bottom:-10vh}
+.a2{width:44vw;height:52vh;right:-8vw;top:-6vh;transform:rotate(180deg)}
+.a3{width:30vw;height:40vh;right:18vw;bottom:-22vh}
+#login .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,6vw,96px);align-items:center;max-width:1100px;width:100%}
+#login .pitch img{width:min(280px,70%);display:block;margin-bottom:28px}
+#login .pitch h1{font-size:clamp(36px,5vw,56px);text-transform:lowercase;max-width:12ch}
+#login .pitch p{font-size:18px;max-width:38ch;margin:16px 0 0;opacity:.95}
+.tag{background:var(--card);color:var(--ink);border-radius:90px 90px 22px 22px;padding:72px 28px 28px;position:relative;box-shadow:0 24px 50px rgba(60,0,10,.28)}
+.tag::before{content:"";position:absolute;top:26px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--rb);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+.tag::after{content:"";position:absolute;top:-60px;left:50%;width:2px;height:96px;background:rgba(255,255,255,.7)}
+#fLogin{display:grid;gap:14px}
+#fLogin h2{font-size:30px;text-transform:lowercase;text-align:center}
+#lErr{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+.demo{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.demo button{background:var(--bg);font-size:14px}
+@media(max-width:800px){#login{min-height:100dvh;place-items:start center;padding:calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 24px)}#login .in{grid-template-columns:1fr;gap:28px}.tag::after{display:none}#login .pitch img{width:150px;margin-bottom:18px}#login .pitch h1{font-size:34px}#login .pitch p{font-size:16px;margin-top:10px}.tag{border-radius:70px 70px 22px 22px;padding:60px 20px 22px}.tag::before{top:22px}.a1{width:120vw;left:-60vw}.a2{width:90vw;right:-40vw}.a3{display:none}}
+</style>
+<section id="login">
+  <div class="arch a1"></div><div class="arch a2"></div><div class="arch a3"></div>
+  <div class="in">
+    <div class="pitch">
+      <img src="logo-white.png" alt="Mildomes">
+      <h1>tu pedido mayorista, sin llamar</h1>
+      <p>Llaveros, imanes y souvenirs de Mildomes. Pedí surtido o elegí cada diseño, subí el tuyo y sumá puntos en cada compra.</p>
+    </div>
+    <div class="tag">
+      <form id="fLogin" autocomplete="off">
+        <h2>ingresar</h2>
+        <div><label for="lUser">Usuario</label><input id="lUser" placeholder="tu@correo.com"></div>
+        <div><label for="lPass">Contraseña</label><input id="lPass" type="password"></div>
+        <p id="lErr"></p>
+        <button class="go" type="submit">Entrar a Mildomes</button>
+        <p class="mut" style="margin:6px 0 0;text-align:center">Prototipo: probá con una cuenta de prueba.</p>
+        <div class="demo"><button type="button" id="demoCli">Cliente de prueba</button><button type="button" id="demoAdm">Administrador</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<style>
+#app header{background:var(--rb);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
+#app header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:72px;padding-block:8px}
+#app header img{height:44px}
+#nav{display:flex;gap:2px;flex-wrap:wrap;flex:1;margin-left:12px}
+#nav button{background:none;color:#fff;opacity:.85}
+#nav button[aria-current=true]{background:rgba(255,255,255,.18);opacity:1}
+.ficha{display:flex;align-items:center;gap:8px;background:#fff;color:#8a2a31;border-radius:22px;padding:4px 14px 4px 4px;font-weight:700;font-size:14px;min-height:40px}
+.ficha i{width:32px;height:32px;border-radius:50%;background:#f3c14b;display:grid;place-items:center;font-style:normal;color:#6d3f0c;font-size:12px}
+#cartBtn{background:#fff;color:#8a2a31;display:flex;gap:8px;align-items:center;font-weight:700}
+#cartBtn b{background:var(--rb);color:#fff;border-radius:11px;padding:0 8px;font-size:13px}
+#logout{background:none;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.curve{height:28px;background:var(--rb);border-radius:0 0 50% 50%/0 0 100% 100%}
+main{padding-block:8px 72px}
+#tabs{display:none}
+#cbar{position:fixed;z-index:25;right:max(16px,4vw);bottom:24px;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:28px;padding:8px 8px 8px 20px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+#cbar span{font-size:14px;line-height:1.25}
+#cbar b{display:block;font-size:17px}
+@media(max-width:899px){
+ #nav,#cartBtn,#app footer{display:none!important}
+ #app header .wrap{min-height:58px;flex-wrap:nowrap;justify-content:space-between}
+ #app header img{height:34px}
+ .curve{height:18px}
+ #logout{min-height:38px;padding:0 12px;font-size:14px}
+ .ficha{min-height:36px;font-size:13px}.ficha i{width:28px;height:28px;font-size:11px}
+ main{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+ #tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+ #tabs button{background:none;display:grid;justify-items:center;gap:2px;padding:4px 2px;min-height:54px;font-size:11px;color:var(--mut);border-radius:14px;position:relative}
+ #tabs button svg{width:24px;height:24px}
+ #tabs button[aria-current=true]{color:var(--red)}
+ #tabs button[aria-current=true] svg{background:var(--cream);border-radius:12px;padding:2px 10px;width:44px;box-sizing:content-box;margin-inline:-10px}
+ #tabs .bdg{position:absolute;top:2px;left:calc(50% + 6px);background:var(--rb);color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 6px;line-height:18px}
+ #cbar{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:none;justify-content:space-between}
+ .ttl{margin:12px 0 16px;gap:6px}
+ .ttl h1{font-size:30px}
+}
+.ttl{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:end;margin:20px 0 24px}
+.ttl h1{font-size:clamp(32px,4.4vw,48px);text-transform:lowercase}
+</style>
+<section id="app" class="hide">
+  <header><div class="wrap">
+    <img src="logo-white.png" alt="Mildomes">
+    <nav id="nav" aria-label="Secciones"></nav>
+    <div class="ficha" id="hPts"></div>
+    <button id="cartBtn" aria-label="Ver pedido"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Pedido <b id="cartN">0</b></button>
+    <button id="logout">Salir</button>
+  </div></header>
+  <div class="curve" aria-hidden="true"></div>
+  <main class="wrap" id="view"></main>
+  <footer class="wrap mut" style="padding-bottom:32px">Mildomes · venta mayorista de artículos regionales</footer>
+  <div id="cbar" class="hide"><span id="cbarTxt"></span><button class="go" id="cbarBtn">Ver pedido</button></div>
+  <nav id="tabs" aria-label="Secciones"></nav>
+</section>
+
+<!-- CATÁLOGO -->
+<style>
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.mode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;text-align:left;padding:16px 20px;border-radius:60px 24px 24px 60px;border:2px solid var(--line);background:var(--card);min-height:88px}
+.mode svg{grid-row:span 2;width:52px;height:52px}
+.mode b{font-size:20px}
+.mode span{color:var(--mut);font-size:14px;font-weight:400}
+.mode[aria-pressed=true]{border-color:var(--rb);background:var(--rb);color:#fff}
+.mode[aria-pressed=true] span{color:#fff;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.bar .cat{border-radius:22px 22px 8px 8px;background:var(--card);border:2px solid var(--line)}
+.bar .cat[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bar input{width:min(300px,100%);margin-left:auto;border-radius:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px}
+.prod{background:var(--card);border-radius:80px 80px 18px 18px;padding:44px 16px 16px;position:relative;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--line),0 10px 24px rgba(60,20,25,.07)}
+.prod::before{content:"";position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
+.prod .pic{display:grid;place-items:center;height:120px}
+.prod .pic svg{height:100%;width:auto;max-width:100%}
+.prod h3{font-size:17px;font-weight:500;line-height:1.25}
+.prod .pr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod .pr strong{background:var(--rb);color:#fff;border-radius:16px;padding:3px 12px;font-size:18px}
+.prod .nd{top:8px;left:10px}
+.x2{position:absolute;top:10px;right:14px;background:#f3c14b;color:#6d3f0c;font-weight:700;font-size:12px;border-radius:12px;padding:2px 9px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:auto}
+.prod select{min-height:40px;border-radius:20px;font-weight:500;padding:0 34px 0 14px;appearance:none;-webkit-appearance:none;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23c43f48%27 stroke-width=%272%27/%3E%3C/svg%3E") no-repeat right 14px center;border-color:transparent}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:4px;align-items:center}
+.step button{min-height:36px;padding:0;border-radius:18px;background:var(--bg);font-size:18px}
+.step input{min-height:36px;text-align:center;padding:0 4px;border-radius:10px}
+.addrow input{text-align:center;border-radius:22px}
+.srch{display:block}
+@media(max-width:640px){.dsk{display:none}}
+@media(min-width:641px){.srch{display:none}}
+@media(max-width:640px){
+ .modes{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+ .mode{grid-template-columns:1fr;justify-items:center;text-align:center;border-radius:40px 40px 16px 16px;padding:12px 8px;min-height:0;gap:4px}
+ .mode svg{grid-row:auto;width:40px;height:40px}
+ .mode b{font-size:16px}.mode span{font-size:12px;line-height:1.3}
+ .bar{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none;margin-bottom:6px}
+ .bar::-webkit-scrollbar{display:none}
+ .bar .cat{flex:none}
+ .bar input{margin:0;flex:none;width:100%;order:-1}
+ .srch{margin-bottom:14px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .prod{border-radius:56px 56px 16px 16px;padding:34px 10px 10px;gap:6px}
+ .prod::before{top:12px;width:11px;height:11px;margin-left:-5.5px}
+ .prod .pic{height:82px}
+ .prod h3{font-size:14px;min-height:2.5em}
+ .prod .pr strong{font-size:15px;padding:2px 10px}
+ .prod .pr .mut{font-size:12px}
+ .x2{top:8px;right:8px;font-size:10px;padding:1px 7px}
+ .addrow{grid-template-columns:1fr;gap:6px}
+ .addrow .step{grid-template-columns:36px minmax(0,1fr) 36px}
+ .prod .go{min-height:40px;padding:0 8px;font-size:15px}
+ .prod select{font-size:16px;min-height:38px;padding:0 26px 0 10px;background-position:right 10px center;letter-spacing:-.01em}
+}
+</style>
+
+<!-- HOJA DE DISEÑOS (personalizado) -->
+<style>
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(30,10,14,.5);display:flex;justify-content:flex-end}
+.sheet .pane{background:var(--bg);width:min(720px,100%);height:100%;display:flex;flex-direction:column}
+.sheet .top{background:var(--rb);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-radius:0 0 0 40px}
+.sheet .top h2{font-size:24px;text-transform:lowercase}
+.sheet .top button{background:rgba(255,255,255,.18);color:#fff}
+.sheet .body{flex:1 1 auto;min-height:0;overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:18px}
+.sheet .body>*{flex:none}
+.sheet .foot{padding:14px 22px;border-top:2px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.sheet .body{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.grab{display:none}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:12px;text-align:left;background:var(--card);border:2px solid transparent;border-radius:40px 18px 18px 40px;padding:8px 14px 8px 8px;min-height:80px}
+.ci.on{border-color:var(--rb)}
+.ci .cv{width:64px;height:64px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center}
+.ci .cv img,.ci .cv svg{width:100%;height:100%;object-fit:cover}
+.ci.own2 .cv{background:var(--cream);color:var(--red)}.ci.own2 .cv svg{width:30px;height:30px}
+.ci b{display:block;font-size:17px}.ci small{color:var(--mut);font-size:13px;font-weight:400}
+.ci .chev{color:var(--mut)}
+.back{display:flex;align-items:center;gap:10px;position:sticky;top:-20px;z-index:3;background:var(--bg);margin:-20px -22px 0;padding:10px 22px;box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+.back button{display:flex;align-items:center;gap:4px;padding:0 14px 0 8px;background:var(--card);color:var(--red)}
+.back b{font-size:19px}
+.dcats{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:-8px -22px 0!important;padding:8px 22px;min-height:62px;scrollbar-width:none;position:sticky;top:-20px;z-index:3;background:var(--bg);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+.dcats .cat{flex:none;height:44px;white-space:nowrap}
+.dcats::-webkit-scrollbar{display:none}
+.bdg2{background:var(--rb);color:#fff;border-radius:9px;font-size:12px;padding:0 6px;margin-left:4px}
+.cat[aria-pressed=true] .bdg2{background:#fff;color:#c43f48}
+.dgrid.shape .th{aspect-ratio:260/224;background:#fff}
+.dgrid.shape .th img{object-fit:contain}
+.nd{position:absolute;top:10px;left:12px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@media(max-width:760px){
+ .sheet{align-items:flex-end}
+ .sheet .pane,.sheet .pane[style]{width:100%!important;height:auto;max-height:92dvh;border-radius:26px 26px 0 0;overflow:hidden;animation:up .25s ease-out}
+ .sheet .top{border-radius:0;padding:10px 18px 14px;position:relative;flex-wrap:wrap}
+ .grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.55);position:absolute;top:7px;left:50%;margin-left:-22px}
+ .sheet .top>div,.sheet .top>h2{margin-top:10px}
+ .sheet .top button{margin-top:10px;min-height:38px}
+ .sheet .top h2{font-size:21px}
+ .sheet .body{padding:14px 14px 18px;gap:14px}
+ .back{margin:-14px -14px 0;padding:10px 14px;top:-14px}
+ .sheet .foot{padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+ .sheet .foot .go{flex:1;white-space:nowrap}
+ .sheet .foot>span{flex:1 1 0;font-size:13px;line-height:1.3}
+ .dgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dis{padding:8px;border-radius:16px}
+ .own{min-height:170px}
+}
+.dis{background:var(--card);border-radius:18px;padding:10px;display:grid;gap:8px;border:2px solid transparent}
+.dis.on{border-color:var(--rb)}
+.dis .th{aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--bg);display:grid;place-items:center}
+.dis .th img,.dis .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.dis .th img{object-fit:contain;background:#fff}
+.dis b{font-size:14px;font-weight:500;line-height:1.2}
+.step{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:4px;align-items:center}
+.step button{min-height:36px;padding:0;border-radius:18px;background:var(--bg);font-size:18px}
+.step input{min-height:36px;text-align:center;padding:0 4px;border-radius:10px}
+.own{border:2px dashed var(--rb);background:transparent;display:grid;place-items:center;text-align:center;gap:8px;padding:16px;border-radius:18px;color:var(--red);min-height:200px}
+.own input{display:none}
+.own span{font-weight:700}
+h3.sub{font-size:16px;color:var(--mut);font-weight:500;display:flex;gap:8px;align-items:center}
+</style>
+<div class="sheet hide" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="pane">
+    <div class="top"><i class="grab" aria-hidden="true"></i><div><span class="code" style="color:#fff;opacity:.85" id="sCod"></span><h2 id="sTitle"></h2></div><button id="sClose">Cerrar</button></div>
+    <div class="body" id="sBody"></div>
+    <div class="foot"><span id="sSum" class="mut"></span><button class="go" id="sAdd">Agregar al pedido</button></div>
+  </div>
+</div>
+
+<!-- CARRITO -->
+<style>
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--line)}
+.line .th{width:56px;height:56px;border-radius:12px;overflow:hidden;grid-row:span 2;background:var(--card)}
+.line .th img,.line .th svg{width:100%;height:100%;object-fit:cover;display:block}
+.line .th img,.mini i img{object-fit:contain;background:#fff}
+.line .step{grid-column:2;width:150px}
+.row{display:flex;justify-content:space-between;gap:12px}
+.tot{font-size:24px;font-weight:700}
+.canje{background:var(--cream);color:var(--creamink);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.canje input{min-height:auto;border:0;padding:0;accent-color:#c43f48;background:none}
+</style>
+<div class="sheet hide" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="pane" style="width:min(480px,100%)">
+    <div class="top"><i class="grab" aria-hidden="true"></i><h2 id="dTitle">tu pedido</h2><button id="dClose">Cerrar</button></div>
+    <div class="body" id="dBody"></div>
+    <div class="foot" id="dFoot" style="display:grid;justify-content:stretch"></div>
+  </div>
+</div>
+
+<style>#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:22px;z-index:60;width:max-content;max-width:calc(100% - 32px);text-align:center;font-size:15px}@media(max-width:899px){#toast{bottom:calc(140px + env(safe-area-inset-bottom))}}</style>
+<div id="toast" class="hide" role="status"></div>
+
+<!-- OTRAS VISTAS -->
+<style>
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:500}
+.tw{overflow-x:auto}
+.st{display:inline-block;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--bg)}
+.st.Pendiente{background:var(--cream);color:var(--creamink)}
+.st.Confirmado,.st.Entregado{background:light-dark(#e2f2e8,#1d3527);color:light-dark(#1e6b43,#8fdcb0)}
+.st.Cancelado{color:var(--red)}
+.mini{display:inline-flex;gap:6px;align-items:center;margin:2px 0}
+.mini i{width:28px;height:28px;border-radius:7px;overflow:hidden;display:inline-block;flex:none;background:var(--bg)}
+.mini i img,.mini i svg{width:100%;height:100%;object-fit:cover;display:block}
+.pz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+.coin{background:var(--rb);color:#fff;border-radius:999px 999px 28px 28px;padding:48px 28px 32px;text-align:center;display:grid;gap:6px;align-content:center}
+.coin strong{font-size:clamp(64px,9vw,104px);line-height:.95}
+.rules{display:grid;gap:10px}
+.rules div{background:var(--card);border-radius:40px 18px 18px 40px;padding:12px 18px 12px 12px;display:flex;gap:14px;align-items:center}
+.rules b{min-width:64px;height:64px;border-radius:50%;background:var(--cream);color:var(--creamink);display:grid;place-items:center;font-size:18px;flex:none;padding:0 6px;text-align:center;line-height:1}
+.box{background:var(--card);border-radius:24px;padding:22px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.kp div{background:var(--card);border-radius:24px;padding:18px 20px}
+.kp strong{display:block;font-size:34px;line-height:1.1;color:var(--red)}
+.chk{width:22px;min-height:22px;accent-color:#c43f48}
+.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.oc{background:var(--card);border-radius:22px;padding:16px;display:grid;gap:10px;align-content:start}
+.oc .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.oc .hd b{font-size:18px}
+.oc .its{display:grid;gap:6px;font-size:14px}
+.oc .ft{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.oc .ft strong{font-size:20px}
+.oc .act{display:flex;gap:8px;flex-wrap:wrap}
+.oc .act button{flex:1}
+.pc{background:var(--card);border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:6px 12px;align-items:center}
+.pc .tg{grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.pc .tg label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink);min-height:36px}
+.pc input[type=number]{text-align:right}
+@media(max-width:760px){.pz{grid-template-columns:1fr}.coin{padding:36px 20px 24px}.kp{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kp div{padding:12px;border-radius:16px}.kp strong{font-size:20px}.kp .mut{font-size:12px;line-height:1.2;display:block}}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+
+// Artículos de la planilla (precios viejos)
+const RAW=[['MD00','Llavero Mapa',1800],['MD01','Llavero Camiseta Destapador',2000],['MD02','Llavero Pareja de Tango',1800],['MD03','Llavero Rectangular Destapador',2000],['MD04','Llavero Redondo Destapador',1500],['MD05','Llavero Copa Libertadores',2000],['MD06','Llavero Ruta 40',1800],['MD07','Llavero Mafalda',1800],['MD08','Llavero Rectangular',1800],['MD09','Llavero Llave Doble Faz',1800],['MD10','Llavero Redondo Doble Faz',1800],['MD11','Llavero Camiseta Doble Faz',1800],['MD12','Llavero Chapita ID Doble Faz',1800],['MD13','Llavero Mate',1500],['MD14','Llavero Copita del Mundo',1700],['MD15','Llavero Cortauñas Destapador',1800],['MD16','Llavero Tira Cuero con Dome',1500],['MD17','Llavero Tira Cuero con Aplique',1500],['MD18','Llavero Tapita Destapador',2000],['MD40','Imán Mapa',1800],['MD41','Imán Camiseta Destapador',2000],['MD42','Imán Pareja de Tango',1800],['MD43','Imán Rectangular Destapador',2000],['MD44','Imán Redondo Destapador',1500],['MD45','Imán Copa Libertadores',2500],['MD46','Imán Ruta 40',2000],['MD47','Imán Mafalda',1800],['MD48','Imán Rectangular Grande',2000],['MD49','Imán Rectangular Mediano',1600],['MD50','Imán Rectangular Mini',800],['MD51','Imán Redondo',1100],['MD52','Imán Esquina Caminito',3000],['MD53','Imán Botella Destapador',2500],['MD80','Vasito Shot (tequilero)',1500],['MD81','Encendedor tipo Zippo',4500]];
+const cat=c=>{const n=+c.slice(2);return n<40?'Llaveros':n<80?'Imanes':'Otros'};
+
+// Diseños de ejemplo (se reemplazan por los reales)
+const DIS=[['obelisco','Obelisco'],['caminito','Caminito'],['mate','Mate'],['cordillera','Cordillera'],['cataratas','Cataratas'],['sol','Sol de Mayo'],['cactus','Norte'],['ballena','Patagonia']];
+function motif(id){
+  const M={
+  obelisco:'<rect width="100" height="100" fill="#8fc6ea"/><circle cx="78" cy="22" r="9" fill="#f6d36b"/><path d="M45 88 47 26 50 18 53 26 55 88z" fill="#fff"/><path d="M50 18 53 26 55 88H50z" fill="#d9e4ec"/><rect y="86" width="100" height="14" fill="#6b7b86"/>',
+  caminito:'<rect width="100" height="100" fill="#ffe7b8"/><rect x="6" y="40" width="26" height="54" fill="#d9434b"/><rect x="32" y="30" width="24" height="64" fill="#2f86c9"/><rect x="56" y="44" width="20" height="50" fill="#f2b62a"/><rect x="76" y="34" width="20" height="60" fill="#3aa364"/><g fill="#fff" opacity=".85"><rect x="12" y="50" width="7" height="10"/><rect x="38" y="40" width="7" height="10"/><rect x="61" y="54" width="7" height="10"/><rect x="81" y="44" width="7" height="10"/></g>',
+  mate:'<rect width="100" height="100" fill="#e9dcc4"/><path d="M71 10 58 44" stroke="#b9b9b9" stroke-width="5" stroke-linecap="round"/><ellipse cx="48" cy="64" rx="26" ry="28" fill="#7a4a24"/><ellipse cx="48" cy="40" rx="18" ry="6" fill="#4f7a2e"/><path d="M26 56h44" stroke="#c79a5b" stroke-width="4"/>',
+  cordillera:'<rect width="100" height="100" fill="#cfe6f5"/><path d="M0 80 28 34 46 62 66 22 100 78V100H0z" fill="#5b6f8a"/><path d="M28 34 21 46 28 43 34 48zM66 22 57 38 66 34 74 40z" fill="#fff"/><rect y="84" width="100" height="16" fill="#86a35a"/>',
+  cataratas:'<rect width="100" height="100" fill="#bfe3d0"/><path d="M0 20h100v30H0z" fill="#2f7d47"/><g fill="#fff"><rect x="12" y="44" width="10" height="40"/><rect x="34" y="44" width="14" height="42"/><rect x="60" y="44" width="10" height="40"/><rect x="80" y="44" width="9" height="38"/></g><rect y="82" width="100" height="18" fill="#4aa3c9"/>',
+  sol:'<rect width="100" height="100" fill="#7fc0ea"/><rect y="33" width="100" height="34" fill="#fff"/><g stroke="#f0b323" stroke-width="3"><path d="M50 30v40M30 50h40M36 36l28 28M64 36 36 64"/></g><circle cx="50" cy="50" r="10" fill="#f0b323"/>',
+  cactus:'<rect width="100" height="100" fill="#f3c98f"/><circle cx="78" cy="20" r="10" fill="#fff3d0"/><path d="M44 92V36a8 8 0 0 1 16 0v56z" fill="#3e8a4a"/><path d="M44 62H32a6 6 0 0 1-6-6V46a5 5 0 0 1 10 0v6h8zM60 54h10V40a5 5 0 0 1 10 0v12a6 6 0 0 1-6 6H60z" fill="#3e8a4a"/><rect y="88" width="100" height="12" fill="#c98f53"/>',
+  ballena:'<rect width="100" height="100" fill="#2d6fa3"/><rect y="62" width="100" height="38" fill="#1f5683"/><path d="M14 66c6-22 46-26 60-6l10-12c2 6 0 12-4 16 4 2 8 6 8 10-8-2-14-2-18 0-14 8-44 8-56-8z" fill="#1c2a36"/><circle cx="28" cy="62" r="2" fill="#fff"/><path d="M26 44c0-6 4-10 4-14M26 44c-2-4-6-6-8-10" stroke="#cfe8f7" stroke-width="2.5" fill="none" stroke-linecap="round"/>'};
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${M[id]}</svg>`;
+}
+const surtidoSvg=`<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="50" height="50" fill="#d9434b"/><rect x="50" width="50" height="50" fill="#2f86c9"/><rect y="50" width="50" height="50" fill="#f2b62a"/><rect x="50" y="50" width="50" height="50" fill="#3aa364"/><circle cx="50" cy="50" r="22" fill="#fff"/><text x="50" y="56" text-anchor="middle" font-family="Ubuntu,sans-serif" font-weight="700" font-size="15" fill="#c43f48">mix</text></svg>`;
+
+// Muestrario real (tequileros MD80): categoría -> imágenes recortadas de las hojas
+const MUESTRA={MD80:{"Bebidas": ["tq/bebidas-01.jpg", "tq/bebidas-02.jpg", "tq/bebidas-03.jpg", "tq/bebidas-04.jpg", "tq/bebidas-05.jpg", "tq/bebidas-06.jpg", "tq/bebidas-07.jpg", "tq/bebidas-08.jpg", "tq/bebidas-09.jpg", "tq/bebidas-10.jpg", "tq/bebidas-11.jpg", "tq/bebidas-12.jpg"], "Boca": ["tq/boca-01.jpg", "tq/boca-02.jpg", "tq/boca-03.jpg", "tq/boca-04.jpg", "tq/boca-05.jpg", "tq/boca-06.jpg", "tq/boca-07.jpg", "tq/boca-08.jpg", "tq/boca-09.jpg", "tq/boca-10.jpg", "tq/boca-11.jpg", "tq/boca-12.jpg"], "Buenos Aires": ["tq/buenos-aires-01.jpg", "tq/buenos-aires-02.jpg", "tq/buenos-aires-03.jpg", "tq/buenos-aires-04.jpg", "tq/buenos-aires-05.jpg", "tq/buenos-aires-06.jpg", "tq/buenos-aires-07.jpg", "tq/buenos-aires-08.jpg", "tq/buenos-aires-09.jpg", "tq/buenos-aires-10.jpg", "tq/buenos-aires-11.jpg", "tq/buenos-aires-12.jpg"], "Caminito": ["tq/caminito-01.jpg", "tq/caminito-02.jpg", "tq/caminito-03.jpg", "tq/caminito-04.jpg", "tq/caminito-05.jpg", "tq/caminito-06.jpg", "tq/caminito-07.jpg", "tq/caminito-08.jpg", "tq/caminito-09.jpg", "tq/caminito-10.jpg", "tq/caminito-11.jpg", "tq/caminito-12.jpg"], "Filete": ["tq/filete-01.jpg", "tq/filete-02.jpg", "tq/filete-03.jpg", "tq/filete-04.jpg", "tq/filete-05.jpg", "tq/filete-06.jpg", "tq/filete-07.jpg"], "Fútbol": ["tq/futbol-01.jpg", "tq/futbol-02.jpg", "tq/futbol-03.jpg", "tq/futbol-04.jpg", "tq/futbol-05.jpg", "tq/futbol-06.jpg", "tq/futbol-07.jpg", "tq/futbol-08.jpg", "tq/futbol-09.jpg"], "General": ["tq/general-01.jpg", "tq/general-02.jpg", "tq/general-03.jpg", "tq/general-04.jpg", "tq/general-05.jpg", "tq/general-06.jpg", "tq/general-07.jpg", "tq/general-08.jpg", "tq/general-09.jpg", "tq/general-10.jpg", "tq/general-11.jpg", "tq/general-12.jpg"], "Mafalda": ["tq/mafalda-01.jpg", "tq/mafalda-02.jpg", "tq/mafalda-03.jpg", "tq/mafalda-04.jpg", "tq/mafalda-05.jpg", "tq/mafalda-06.jpg", "tq/mafalda-07.jpg", "tq/mafalda-08.jpg", "tq/mafalda-09.jpg", "tq/mafalda-10.jpg", "tq/mafalda-11.jpg", "tq/mafalda-12.jpg"], "Maradona": ["tq/maradona-01.jpg", "tq/maradona-02.jpg", "tq/maradona-03.jpg", "tq/maradona-04.jpg", "tq/maradona-05.jpg"], "Messi": ["tq/messi-01.jpg", "tq/messi-02.jpg", "tq/messi-03.jpg", "tq/messi-04.jpg", "tq/messi-05.jpg", "tq/messi-06.jpg", "tq/messi-07.jpg", "tq/messi-08.jpg"], "Obelisco": ["tq/obelisco-01.jpg", "tq/obelisco-02.jpg", "tq/obelisco-03.jpg", "tq/obelisco-04.jpg", "tq/obelisco-05.jpg", "tq/obelisco-06.jpg", "tq/obelisco-07.jpg", "tq/obelisco-08.jpg", "tq/obelisco-09.jpg"], "River": ["tq/river-01.jpg", "tq/river-02.jpg", "tq/river-03.jpg", "tq/river-04.jpg", "tq/river-05.jpg", "tq/river-06.jpg"], "Tango": ["tq/tango-01.jpg", "tq/tango-02.jpg", "tq/tango-03.jpg", "tq/tango-04.jpg", "tq/tango-05.jpg", "tq/tango-06.jpg", "tq/tango-07.jpg", "tq/tango-08.jpg", "tq/tango-09.jpg"]}};
+const DNAME={};for(const m of Object.values(MUESTRA))for(const [c,l] of Object.entries(m))l.forEach((f,i)=>DNAME[f]=`${c} ${i+1}`);
+const KEY='mildomes-proto-v2';
+const seed=()=>({
+  prods:RAW.map(([cod,nom,pre])=>({cod,nom,pre,cat:cat(cod),x2:cod==='MD52'||cod==='MD81',activo:true})),
+  cfg:{pesosPorPunto:1000,valorPunto:20,minCanje:100,topePct:20,whatsapp:'5491154169683'},
+  users:[
+    {id:'u1',user:'cliente@demo',pass:'1234',nombre:'Regalería El Puerto',rol:'cliente',puntos:340,disenos:[]},
+    {id:'u2',user:'kiosco@demo',pass:'1234',nombre:'Kiosco Ruta 40',rol:'cliente',puntos:85,disenos:[]},
+    {id:'adm',user:'admin@demo',pass:'admin',nombre:'Mildomes',rol:'admin',puntos:0,disenos:[]}],
+  orders:[
+    {n:1001,uid:'u1',fecha:'2026-11-20',modo:'Surtido',items:[{cod:'MD00',nom:'Llavero Mapa',pre:1800,did:'surtido',d:'Surtido',q:50},{cod:'MD47',nom:'Imán Mafalda',pre:1800,did:'surtido',d:'Surtido',q:40}],sub:162000,canje:0,desc:0,total:162000,gana:162,estado:'Entregado'},
+    {n:1002,uid:'u1',fecha:'2026-12-05',modo:'Personalizado',items:[{cod:'MD52',nom:'Imán Esquina Caminito',pre:3000,did:'caminito',d:'Caminito',q:30},{cod:'MD13',nom:'Llavero Mate',pre:1500,did:'mate',d:'Mate',q:60}],sub:180000,canje:0,desc:0,total:180000,gana:270,estado:'Confirmado'},
+    {n:1003,uid:'u2',fecha:'2026-12-11',modo:'Surtido',items:[{cod:'MD06',nom:'Llavero Ruta 40',pre:1800,did:'surtido',d:'Surtido',q:24}],sub:43200,canje:0,desc:0,total:43200,gana:43,estado:'Pendiente'}],
+  carts:{}
+});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.prods)S=seed();
+// cuentas agregadas después: se suman también en navegadores que ya tenían datos guardados
+for(const u of [{id:'u3',user:'pietroochner@gmail.com',pass:'Pity912',nombre:'Pietro Ochner',rol:'cliente',puntos:0,disenos:[]}])
+  if(!S.users.some(x=>x.user===u.user))S.users.push(u);
+if(!S.cfg.whatsapp)S.cfg.whatsapp='5491154169683';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar: el navegador se quedó sin espacio')}};
+
+let pbusca='',me=null,view='catalogo',modo='Surtido',filtro='Todos',busca='',canjePts=0,sheetP=null,sheetQ={};
+const cart=()=>S.carts[me.id]||(S.carts[me.id]=[]);
+const prod=c=>S.prods.find(p=>p.cod===c);
+const usr=id=>S.users.find(u=>u.id===id);
+
+// miniatura de un diseño; los propios se buscan SOLO en el perfil de su dueño
+function thumb(did,uid){
+  if(did==='surtido')return surtidoSvg;
+  if(did.startsWith('own:')){const d=(usr(uid)?.disenos||[]).find(x=>x.id===did);return d?`<img src="${d.img}" alt="">`:''}
+  if(did.startsWith('tq/'))return `<img src="${did}" alt="" loading="lazy">`;
+  return motif(did);
+}
+
+// ---------- puntos ----------
+function calc(items,canje){
+  const c=S.cfg,sub=items.reduce((a,i)=>a+i.pre*i.q,0);
+  const maxPts=Math.min(me.puntos,Math.floor(sub*c.topePct/100/c.valorPunto));
+  const pts=Math.max(0,Math.min(canje,maxPts)),desc=pts*c.valorPunto,total=sub-desc,f=sub?total/sub:0;
+  const extra=Math.floor(items.filter(i=>prod(i.cod)?.x2).reduce((a,i)=>a+i.pre*i.q*f,0)/c.pesosPorPunto);
+  return {sub,pts,desc,total,gana:Math.floor(total/c.pesosPorPunto)+extra,maxPts};
+}
+
+// ---------- dibujo de cada artículo ----------
+function pic(p){
+  const r='#c43f48';
+  if(p.cat==='Llaveros')return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="18" r="13" fill="none" stroke="#9a9a9a" stroke-width="4"/><path d="M60 31v12" stroke="#9a9a9a" stroke-width="4"/><path d="M34 62a26 26 0 0 1 52 0v40a8 8 0 0 1-8 8H42a8 8 0 0 1-8-8z" fill="${r}"/><circle cx="60" cy="52" r="5" fill="var(--card)"/><path d="M44 72a16 16 0 0 1 32 0v24H44z" fill="#fff" opacity=".28"/></svg>`;
+  if(p.cat==='Imanes')return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="24" width="88" height="70" rx="10" fill="${r}"/><path d="M26 84V58a34 26 0 0 1 68 0v26z" fill="#fff" opacity=".28"/><rect x="24" y="100" width="72" height="6" rx="3" fill="#9a9a9a" opacity=".5"/></svg>`;
+  if(/Vasito/.test(p.nom))return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 20h44l-7 82H45z" fill="${r}"/><path d="M42 30h36l-1 14H43z" fill="#fff" opacity=".3"/><ellipse cx="60" cy="108" rx="24" ry="4" fill="#9a9a9a" opacity=".4"/></svg>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="38" y="44" width="44" height="62" rx="8" fill="${r}"/><path d="M38 44V34a6 6 0 0 1 6-6h20v16z" fill="#9a9a9a"/><path d="M72 10c8 8 8 13 0 18-8-5-8-10 0-18z" fill="#f0a020"/><rect x="46" y="54" width="10" height="42" rx="4" fill="#fff" opacity=".3"/></svg>`;
+}
+
+// ---------- cabecera ----------
+const IC={"cat": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>", "dis": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"1.8\"/><path d=\"m20 15-4-4-8 9\"/>", "bag": "<path d=\"M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "list": "<path d=\"M9 6h11M9 12h11M9 18h11\"/><circle cx=\"4.5\" cy=\"6\" r=\"1\"/><circle cx=\"4.5\" cy=\"12\" r=\"1\"/><circle cx=\"4.5\" cy=\"18\" r=\"1\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.5\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M21 20a5 5 0 0 0-3.5-4.8\"/>", "tag": "<path d=\"M3 12V4h8l9 9-8 8z\"/><circle cx=\"7.5\" cy=\"8\" r=\"1.3\"/>"};
+const TABS={cliente:[["catalogo","Catálogo","cat"],["disenos","Diseños","dis"],["cart","Carrito","bag"],["pedidos","Pedidos","list"],["puntos","Puntos","coin"]],admin:[["a-pedidos","Pedidos","list"],["a-clientes","Clientes","users"],["a-productos","Productos","tag"],["a-puntos","Puntos","coin"]]};
+const NAV={cliente:[['catalogo','Catálogo'],['disenos','Mis diseños'],['pedidos','Mis pedidos'],['puntos','Mis puntos']],admin:[['a-pedidos','Pedidos'],['a-clientes','Clientes'],['a-productos','Productos y precios'],['a-puntos','Reglas de puntos']]};
+function renderHeader(){
+  $('#nav').innerHTML=NAV[me.rol].map(([k,t])=>`<button data-go="${k}" aria-current="${view===k}">${t}</button>`).join('');
+  const cli=me.rol==='cliente';
+  $('#hPts').classList.toggle('hide',!cli);$('#cartBtn').classList.toggle('hide',!cli);
+  $('#hPts').innerHTML=`<i>pts</i>${me.puntos.toLocaleString('es-AR')}`;
+  const nq=cart().reduce((a,i)=>a+i.q,0);
+  $('#cartN').textContent=nq;
+  $('#tabs').innerHTML=TABS[me.rol].map(([k,t,ic])=>`<button data-go="${k}" aria-current="${view===k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[ic]}</svg>${t}${k==='cart'&&nq?`<span class="bdg">${nq}</span>`:''}</button>`).join('');
+  const show=cli&&nq>0&&view==='catalogo';
+  $('#cbar').classList.toggle('hide',!show);
+  if(show)$('#cbarTxt').innerHTML=`${nq} ${nq===1?'unidad':'unidades'}<b>${money(cart().reduce((a,i)=>a+i.q*i.pre,0))}</b>`;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hide'),2800)}
+const fecha=f=>{const [y,m,d]=f.split('-');return `${d}/${m}/${y}`};
+const hoy=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const itemsHtml=(o)=>o.items.map(i=>`<span class="mini"><i>${thumb(i.did,o.uid)}</i>${i.q} × ${esc(i.cod)} · ${esc(i.d)}</span>`).join('<br>');
+
+// ---------- vistas cliente ----------
+const cmode={};
+function card(p){
+  const sur=(cmode[p.cod]||'Surtido')==='Surtido';
+  const mu=MUESTRA[p.cod];
+  return `<article class="prod" id="c-${p.cod}">${p.x2?'<span class="x2">puntos x2</span>':''}${mu?`<span class="nd">${Object.values(mu).flat().length} diseños</span>`:''}<div class="pic">${pic(p)}</div><span class="code">${esc(p.cod)}</span><h3>${esc(p.nom)}</h3><div class="pr"><strong>${money(p.pre)}</strong><span class="mut">c/u</span></div>
+   <select data-tipo="${p.cod}" aria-label="Tipo de pedido de ${esc(p.nom)}"><option${sur?' selected':''}>Surtido</option><option${sur?'':' selected'}>Personalizado</option></select>
+   ${sur?`<div class="addrow"><div class="step"><button data-qq="${p.cod}" data-v="-1" aria-label="Restar">−</button><input id="q-${p.cod}" type="number" inputmode="numeric" min="1" value="100" aria-label="Cantidad de ${esc(p.nom)}"><button data-qq="${p.cod}" data-v="1" aria-label="Sumar">+</button></div><button class="go" data-add="${p.cod}">Agregar</button></div>`:`<div class="addrow"><button class="go" data-pers="${p.cod}">Elegir diseños</button></div>`}</article>`;
+}
+function vCatalogo(){
+  const cats=['Todos','Llaveros','Imanes','Otros'];
+  const list=S.prods.filter(p=>p.activo&&(filtro==='Todos'||p.cat===filtro)&&(p.nom+' '+p.cod).toLowerCase().includes(busca.toLowerCase()));
+  return `<div class="ttl"><h1>hola, <span style="text-transform:none">${esc(me.nombre)}</span></h1><p class="mut" style="margin:0">En cada artículo elegí <b>Surtido</b> (Mildomes arma la mezcla) o <b>Personalizado</b> (elegís cada diseño o subís el tuyo).</p></div>
+  <div class="srch"><input id="busca2" type="search" placeholder="Buscar por nombre o código" value="${esc(busca)}" aria-label="Buscar"></div><div class="bar">${cats.map(c=>`<button class="cat" data-cat="${c}" aria-pressed="${filtro===c}">${c}</button>`).join('')}<input id="busca" class="dsk" type="search" placeholder="Buscar por nombre o código" value="${esc(busca)}" aria-label="Buscar"></div>
+  <div class="grid">${list.map(card).join('')||'<p>No hay artículos con ese filtro.</p>'}</div>`;
+}
+function vDisenos(){
+  const ds=me.disenos||[];
+  return `<div class="ttl"><h1>mis diseños</h1><p class="mut" style="margin:0;max-width:46ch">Solo los ves vos (y Mildomes cuando los usás en un pedido). Podés usarlos en cualquier artículo en modo Personalizado.</p></div>
+  <div class="dgrid">${ds.map(d=>`<div class="dis"><div class="th"><img src="${d.img}" alt="${esc(d.n)}"></div><b>${esc(d.n)}</b><button data-deld="${d.id}" style="background:var(--bg);min-height:36px">Borrar</button></div>`).join('')}
+   <label class="own" for="upPage"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>Subir diseño</span><small class="mut">PNG o JPG</small><input id="upPage" type="file" accept="image/*"></label></div>`;
+}
+function ocard(o,adm){
+  const pts=o.estado==='Cancelado'?'':o.estado==='Pendiente'?`+${o.gana} pts a confirmar`:`+${o.gana} pts`;
+  return `<article class="oc"><div class="hd"><b>#${o.n}</b><span class="st ${o.estado}">${o.estado}</span></div>
+  <div class="mut">${adm?esc(usr(o.uid)?.nombre||'?')+' · ':''}${fecha(o.fecha)} · ${o.modo}</div>
+  <div class="its">${o.items.map(i=>`<span class="mini"><i>${thumb(i.did,o.uid)}</i>${i.q} × ${esc(adm?i.cod:i.nom)} · ${esc(i.d)}</span>`).join('')}</div>
+  <div class="ft"><div>${o.desc?`<span class="mut">−${money(o.desc)} con ${o.canje} pts</span><br>`:''}<strong>${money(o.total)}</strong></div><span class="mut">${pts}</span></div>
+  ${adm&&o.estado==='Pendiente'?`<div class="act"><button class="go" data-conf="${o.n}">Confirmar</button><button data-canc="${o.n}" style="background:var(--bg)">Cancelar</button></div>`:''}
+  ${adm&&o.estado==='Confirmado'?`<div class="act"><button data-entr="${o.n}" style="background:var(--bg)">Marcar entregado</button></div>`:''}</article>`;
+}
+function vPedidos(){
+  const os=S.orders.filter(o=>o.uid===me.id).sort((a,b)=>b.n-a.n);
+  return `<div class="ttl"><h1>mis pedidos</h1></div>${os.length?`<div class="olist">${os.map(o=>ocard(o,false)).join('')}</div>`:'<p>Todavía no hiciste pedidos.</p>'}`;
+}
+function vPuntos(){
+  const c=S.cfg,mov=[];
+  S.orders.filter(o=>o.uid===me.id).forEach(o=>{if(o.canje)mov.push([o.fecha,`Canje en pedido #${o.n}`,-o.canje]);if(o.estado==='Confirmado'||o.estado==='Entregado')mov.push([o.fecha,`Compra pedido #${o.n}`,o.gana])});
+  mov.sort((a,b)=>b[0].localeCompare(a[0]));
+  return `<div class="ttl"><h1>mis puntos</h1></div>
+  <div class="pz"><div class="coin"><span>puntos disponibles</span><strong>${me.puntos.toLocaleString('es-AR')}</strong><span>= ${money(me.puntos*c.valorPunto)} de descuento</span></div>
+  <div class="rules"><div><b>1</b><span>punto por cada ${money(c.pesosPorPunto)} de compra confirmada</span></div><div><b>x2</b><span>en los artículos marcados “puntos x2”</span></div><div><b>${money(c.valorPunto)}</b><span>vale cada punto al canjearlo en un pedido</span></div><div><b>${c.minCanje}</b><span>puntos mínimos para canjear, hasta el ${c.topePct}% del pedido</span></div></div></div>
+  <h2 style="font-size:26px;margin:36px 0 14px;text-transform:lowercase">movimientos</h2>${mov.length?`<div class="tw"><table><thead><tr><th>Fecha</th><th>Detalle</th><th>Puntos</th></tr></thead><tbody>${mov.map(m=>`<tr><td>${fecha(m[0])}</td><td>${m[1]}</td><td style="font-weight:700;color:${m[2]<0?'var(--red)':'inherit'}">${m[2]>0?'+':''}${m[2]}</td></tr>`).join('')}</tbody></table></div>`:'<p>Sin movimientos todavía.</p>'}`;
+}
+
+// ---------- vistas admin ----------
+function vAPedidos(){
+  const os=[...S.orders].sort((a,b)=>b.n-a.n);
+  const mes=os.filter(o=>o.estado!=='Cancelado'&&o.fecha.slice(0,7)===hoy().slice(0,7)).reduce((a,o)=>a+o.total,0);
+  return `<div class="ttl"><h1>pedidos</h1></div>
+  <div class="kp"><div><span class="mut">Para confirmar</span><strong>${os.filter(o=>o.estado==='Pendiente').length}</strong></div><div><span class="mut">Vendido este mes</span><strong>${money(mes)}</strong></div><div><span class="mut">Puntos de clientes</span><strong>${S.users.reduce((a,u)=>a+u.puntos,0).toLocaleString('es-AR')}</strong></div></div>
+  <div class="olist">${os.map(o=>ocard(o,true)).join('')}</div>
+  <p class="mut">Al confirmar se acreditan los puntos. Si se cancela, se devuelven los puntos canjeados. Los diseños propios de cada cliente se ven acá para producirlos.</p>`;
+}
+function vAClientes(){
+  const cs=S.users.filter(u=>u.rol==='cliente');
+  return `<div class="ttl"><h1>clientes</h1><span class="mut">Clientes de ejemplo</span></div>
+  <div class="olist">${cs.map(u=>{const os=S.orders.filter(o=>o.uid===u.id&&o.estado!=='Cancelado');return `<article class="oc"><div class="hd"><b>${esc(u.nombre)}</b><span class="ficha" style="min-height:32px"><i>pts</i>${u.puntos}</span></div><div class="mut">${esc(u.user)} · ${os.length} pedidos · ${money(os.reduce((a,o)=>a+o.total,0))} · ${(u.disenos||[]).length} diseños propios</div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px"><input id="aj-${u.id}" type="number" inputmode="numeric" value="0" aria-label="Puntos a sumar o restar a ${esc(u.nombre)}"><button class="go" data-aj="${u.id}">Ajustar puntos</button></div></article>`}).join('')}</div>
+  <div class="box" style="margin-top:28px;max-width:700px"><h2 style="font-size:22px;text-transform:lowercase">dar de alta un cliente</h2><div class="two"><div><label for="nNom">Nombre del comercio</label><input id="nNom"></div><div><label for="nUser">Usuario o correo</label><input id="nUser"></div><div><label for="nPass">Contraseña inicial</label><input id="nPass"></div></div><button class="go" id="nAdd" style="justify-self:start">Crear cliente</button></div>`;
+}
+function vAProductos(){
+  return `<div class="ttl"><div><h1>productos y precios</h1><p class="mut" style="margin:8px 0 0">Cargados de la planilla vieja: los precios están desactualizados.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pct" type="number" value="10" style="width:90px" aria-label="Porcentaje de aumento"><button class="go" id="aumento">Aumentar todo ese %</button></div></div>
+  <div class="srch" style="display:block;margin-bottom:12px"><input id="pBusca" type="search" placeholder="Buscar producto" value="${esc(pbusca)}" aria-label="Buscar producto"></div>
+  <div class="olist">${S.prods.filter(p=>(p.nom+' '+p.cod).toLowerCase().includes(pbusca.toLowerCase())).map(p=>`<div class="pc"><div><span class="code">${esc(p.cod)}</span><div>${esc(p.nom)}</div></div><input data-pre="${p.cod}" type="number" inputmode="numeric" value="${p.pre}" aria-label="Precio de ${esc(p.nom)}"><div class="tg"><label><input class="chk" data-x2="${p.cod}" type="checkbox" ${p.x2?'checked':''}>Puntos x2</label><label><input class="chk" data-act="${p.cod}" type="checkbox" ${p.activo?'checked':''}>Visible</label></div></div>`).join('')}</div>
+  <div class="box" style="margin-top:28px;max-width:760px"><h2 style="font-size:22px;text-transform:lowercase">agregar artículo nuevo</h2><div class="two"><div><label for="pCod">Código</label><input id="pCod" placeholder="MD54"></div><div><label for="pNom">Producto</label><input id="pNom"></div><div><label for="pPre">Precio</label><input id="pPre" type="number"></div></div><button class="go" id="pAdd" style="justify-self:start">Agregar</button></div>`;
+}
+function vAPuntos(){
+  const c=S.cfg,ej=100000,pts=Math.floor(ej/c.pesosPorPunto);
+  return `<div class="ttl"><h1>reglas de puntos</h1></div>
+  <div class="two"><div class="box">
+   <div><label for="c1">Pesos de compra por cada punto</label><input id="c1" type="number" value="${c.pesosPorPunto}"></div>
+   <div><label for="c2">Cuánto vale un punto al canjear ($)</label><input id="c2" type="number" value="${c.valorPunto}"></div>
+   <div><label for="c3">Mínimo de puntos para canjear</label><input id="c3" type="number" value="${c.minCanje}"></div>
+   <div><label for="c4">Tope de descuento por pedido (%)</label><input id="c4" type="number" value="${c.topePct}"></div>
+   <div><label for="c5">WhatsApp de Mildomes (con código de país, sin +)</label><input id="c5" placeholder="5491100000000" value="${esc(c.whatsapp)}"></div>
+   <button class="go" id="cSave" style="justify-self:start">Guardar reglas</button></div>
+  <div class="coin" style="border-radius:28px"><span>un pedido de ${money(ej)} suma</span><strong style="font-size:64px">${pts} pts</strong><span>que después valen ${money(pts*c.valorPunto)}: el cliente recupera el ${(c.valorPunto/c.pesosPorPunto*100).toFixed(1).replace('.',',')}% de lo que compra (el doble en “puntos x2”).</span></div></div>`;
+}
+
+// ---------- personalizado: hoja de diseños ----------
+function openSheet(cod){sheetP=prod(cod);sheetQ={};sheetCat='';renderSheet();openDlg('#sheet');$('#sClose').focus()}
+function openDlg(id){$(id).classList.remove('hide');document.body.classList.add('lock')}
+function closeDlg(){$('#sheet').classList.add('hide');$('#drawer').classList.add('hide');document.body.classList.remove('lock')}
+function openCart(){renderCart();openDlg('#drawer');$('#dClose').focus()}
+let sheetCat='';
+const UP=`<label class="own" for="upSheet"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg><span>Subir diseño</span><small class="mut">PNG o JPG</small><input id="upSheet" type="file" accept="image/*"></label>`;
+function renderSheet(){
+  const p=sheetP,mu=MUESTRA[p.cod]||{'Diseños de ejemplo':DIS.map(d=>d[0])};$('#sCod').textContent=p.cod;$('#sTitle').textContent=p.nom.toLowerCase();
+  const tile=(did,n,img)=>{const q=sheetQ[did]||0;return `<div class="dis${q?' on':''}"><div class="th">${img}</div><b>${esc(n)}</b><div class="step"><button data-sq="${did}" data-v="-1" aria-label="Restar ${esc(n)}">−</button><input data-si="${did}" type="number" inputmode="numeric" min="0" value="${q}" aria-label="Cantidad de ${esc(n)}"><button data-sq="${did}" data-v="1" aria-label="Sumar ${esc(n)}">+</button></div></div>`};
+  const img=f=>f.startsWith('tq/')?`<img src="${f}" alt="" loading="lazy">`:motif(f);
+  const nm=(c,f,i)=>f.startsWith('tq/')?`${c} ${i+1}`:DIS.find(d=>d[0]===f)[1];
+  const own=me.disenos||[];
+  const cnt=l=>l.reduce((a,f)=>a+(sheetQ[f]||0),0);
+  let h;
+  if(!sheetCat){
+    // pantalla 1: lista de diseños (categorías)
+    const cats=Object.keys(mu),tot=Object.values(mu).flat().length;
+    h=`<p class="mut" style="margin:0">Elegí un diseño para ver sus modelos${MUESTRA[p.cod]?` · ${tot} modelos en total`:' · diseños de ejemplo'}</p>
+    <div class="clist">${cats.map(c=>{const n=cnt(mu[c]);return `<button class="ci${n?' on':''}" data-scat="${esc(c)}"><span class="cv">${img(mu[c][0])}</span><span class="ct"><b>${esc(c)}</b><small>${mu[c].length} modelos</small></span>${n?`<span class="bdg2">${n}</span>`:''}<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`}).join('')}
+    <button class="ci own2${cnt(own.map(d=>d.id))?' on':''}" data-scat="__own"><span class="cv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></span><span class="ct"><b>DISEÑO PROPIO</b><small>${own.length?own.length+' guardados · ':''}solo lo ves vos</small></span>${cnt(own.map(d=>d.id))?`<span class="bdg2">${cnt(own.map(d=>d.id))}</span>`:''}<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>`;
+  }else{
+    // pantalla 2: modelos del diseño elegido
+    const own2=sheetCat==='__own',title=own2?'Diseño propio':sheetCat;
+    const grid=own2?own.map(d=>tile(d.id,d.n,`<img src="${d.img}" alt="">`)).join('')+UP:mu[sheetCat].map((f,i)=>tile(f,nm(sheetCat,f,i),img(f))).join('');
+    h=`<div class="back"><button data-scat="" aria-label="Volver a los diseños"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Diseños</button><b>${esc(title)}</b></div>
+    ${own2?'<p class="mut" style="margin:0">Tus diseños quedan guardados solo en tu perfil.</p>':''}
+    <div class="dgrid${MUESTRA[p.cod]&&!own2?' shape':''}">${grid}</div>`;
+  }
+  $('#sBody').innerHTML=h;
+  sheetSum();
+}
+function sheetSum(){const n=Object.values(sheetQ).reduce((a,b)=>a+b,0);$('#sSum').textContent=n?`${n} ${n===1?'unidad':'unidades'} · ${money(n*sheetP.pre)}`:'Elegí cantidades por diseño';$('#sAdd').disabled=!n}
+function addSheet(){
+  const p=sheetP,own=me.disenos||[];let n=0;
+  for(const [did,q] of Object.entries(sheetQ)){if(!q)continue;n+=q;
+    const d=did.startsWith('own:')?own.find(x=>x.id===did)?.n+' (propio)':did.startsWith('tq/')?DNAME[did]:DIS.find(x=>x[0]===did)[1];
+    const ex=cart().find(i=>i.cod===p.cod&&i.did===did);ex?ex.q+=q:cart().push({cod:p.cod,nom:p.nom,pre:p.pre,did,d,q})}
+  save();renderHeader();closeDlg();toast(`Agregaste ${n} × ${p.nom}`);
+}
+// subir diseño propio: se achica y se guarda en el perfil del cliente
+function upload(file,cb){
+  if(!file||!file.type.startsWith('image/'))return toast('Elegí una imagen PNG o JPG');
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const k=Math.min(1,600/Math.max(im.width,im.height)),cv=document.createElement('canvas');
+    cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+    const img=file.type==='image/png'?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.85);
+    const d={id:'own:'+Date.now(),n:file.name.replace(/\.[^.]+$/,'').slice(0,40)||'Mi diseño',img};
+    (me.disenos||(me.disenos=[])).push(d);save();toast('Diseño guardado en tu perfil');cb(d)};im.src=r.result};r.readAsDataURL(file);
+}
+
+// ---------- carrito ----------
+function renderCart(){
+  const items=cart(),c=S.cfg;
+  if(!items.length){$('#dBody').innerHTML='<p>Tu pedido está vacío. Agregá artículos desde el catálogo.</p>';$('#dFoot').innerHTML='';return}
+  const r=calc(items,canjePts);canjePts=r.pts;
+  $('#dBody').innerHTML=items.map((i,k)=>`<div class="line"><div class="th">${thumb(i.did,me.id)}</div><div><b>${esc(i.nom)}</b><div class="mut">${esc(i.cod)} · ${esc(i.d)} · ${money(i.pre)} c/u</div></div><b>${money(i.pre*i.q)}</b>
+   <div class="step"><button data-dq="${k}" data-v="-1" aria-label="Restar">−</button><input data-qi="${k}" type="number" min="1" value="${i.q}" aria-label="Cantidad"><button data-dq="${k}" data-v="1" aria-label="Sumar">+</button></div><button data-del="${k}" style="min-height:36px;background:var(--bg)">Quitar</button></div>`).join('');
+  const puede=r.maxPts>=c.minCanje;
+  $('#dFoot').innerHTML=`<div class="row"><span>Subtotal</span><span>${money(r.sub)}</span></div>
+   <div class="canje">${puede?`<div class="row"><label for="canje" style="color:inherit;margin:0">Usar puntos (tenés ${me.puntos})</label><b>${r.pts} pts</b></div><input id="canje" type="range" min="0" max="${r.maxPts}" step="10" value="${r.pts}"><div class="row"><span>Descuento</span><b>−${money(r.desc)}</b></div>`:`<span>Tenés ${me.puntos} puntos. Se canjean desde ${c.minCanje}.</span>`}</div>
+   <div class="row tot"><span>Total</span><span>${money(r.total)}</span></div>
+   <div class="mut">Con este pedido sumás <b>${r.gana} puntos</b> cuando Mildomes lo confirme.</div>
+   <button class="go" id="enviar">Enviar pedido a Mildomes</button>`;
+}
+function enviar(){
+  const items=cart(),r=calc(items,canjePts),n=Math.max(1000,...S.orders.map(o=>o.n))+1;
+  const tipos=new Set(items.map(i=>i.did==='surtido'?'Surtido':'Personalizado'));
+  const o={n,uid:me.id,fecha:hoy(),modo:tipos.size>1?'Mixto':[...tipos][0],items:items.map(i=>({...i})),sub:r.sub,canje:r.pts,desc:r.desc,total:r.total,gana:r.gana,estado:'Pendiente'};
+  S.orders.push(o);me.puntos-=r.pts;S.carts[me.id]=[];canjePts=0;save();
+  const txt=`Hola Mildomes! Soy ${me.nombre}. Pedido #${n} (${o.modo}):\n`+o.items.map(i=>`- ${i.q} x ${i.cod} ${i.nom} · ${i.d}`).join('\n')+`\nSubtotal: ${money(o.sub)}`+(o.desc?`\nDescuento por ${o.canje} puntos: -${money(o.desc)}`:'')+`\nTotal: ${money(o.total)}`;
+  $('#dBody').innerHTML=`<div class="box"><h3 style="font-size:26px;text-transform:lowercase">¡pedido #${n} enviado!</h3><p style="margin:0">Mildomes lo revisa y te confirma precio final y entrega por WhatsApp. Al confirmarse sumás <b>${o.gana} puntos</b>.</p><a href="https://wa.me/${S.cfg.whatsapp}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" style="display:inline-flex;justify-self:start;align-items:center;min-height:44px;border-radius:22px;background:#c43f48;color:#fff;text-decoration:none;font-weight:500;padding:0 18px">Avisar por WhatsApp</a></div>`;
+  $('#dFoot').innerHTML='';render();
+}
+
+// ---------- render ----------
+function render(){
+  renderHeader();
+  const V={catalogo:vCatalogo,disenos:vDisenos,pedidos:vPedidos,puntos:vPuntos,'a-pedidos':vAPedidos,'a-clientes':vAClientes,'a-productos':vAProductos,'a-puntos':vAPuntos};
+  $('#view').innerHTML=V[view]();
+}
+function login(u,p){
+  const x=S.users.find(a=>a.user===u.trim().toLowerCase()&&a.pass===p);
+  if(!x){$('#lErr').textContent='Usuario o contraseña incorrectos.';return}
+  me=x;view=me.rol==='admin'?'a-pedidos':'catalogo';
+  $('#login').classList.add('hide');$('#app').classList.remove('hide');render();window.scrollTo(0,0);
+}
+
+// ---------- eventos ----------
+$('#fLogin').addEventListener('submit',e=>{e.preventDefault();login($('#lUser').value,$('#lPass').value)});
+$('#demoCli').onclick=()=>login('cliente@demo','1234');
+$('#demoAdm').onclick=()=>login('admin@demo','admin');
+$('#logout').onclick=()=>{closeDlg();me=null;$('#app').classList.add('hide');$('#login').classList.remove('hide');$('#lPass').value=''};
+$('#cartBtn').onclick=openCart;$('#cbarBtn').onclick=openCart;
+$('#dClose').onclick=closeDlg;
+$('#sClose').onclick=closeDlg;
+$('#sAdd').onclick=addSheet;
+for(const id of ['#sheet','#drawer'])$(id).addEventListener('click',e=>{if(e.target===$(id))closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+
+$('#sheet').addEventListener('click',e=>{const sc=e.target.closest('button[data-scat]');if(sc){sheetCat=sc.dataset.scat;renderSheet();$('#sBody').scrollTop=0;return}
+  const t=e.target.closest('button[data-sq]');if(!t)return;const d=t.dataset.sq;sheetQ[d]=Math.max(0,(sheetQ[d]||0)+ +t.dataset.v);const b=$('#sBody'),y=b.scrollTop;renderSheet();b.scrollTop=y});
+$('#sheet').addEventListener('change',e=>{
+  if(e.target.dataset.si){sheetQ[e.target.dataset.si]=Math.max(0,parseInt(e.target.value)||0);renderSheet()}
+  if(e.target.id==='upSheet')upload(e.target.files[0],d=>{sheetQ[d.id]=1;renderSheet()});
+});
+
+$('#drawer').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const it=cart();
+  if(t.dataset.dq){const i=it[t.dataset.dq];i.q=Math.max(1,i.q+ +t.dataset.v)}
+  else if(t.dataset.del){it.splice(+t.dataset.del,1)}
+  else if(t.id==='enviar')return enviar();
+  else return;
+  save();renderCart();renderHeader();
+});
+$('#drawer').addEventListener('change',e=>{if(e.target.dataset.qi){cart()[e.target.dataset.qi].q=Math.max(1,parseInt(e.target.value)||1);save();renderCart();renderHeader()}});
+$('#drawer').addEventListener('input',e=>{if(e.target.id==='canje'){canjePts=+e.target.value;renderCart();$('#canje').focus()}});
+
+$('#app').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.go==='cart')return openCart();
+  if(d.go){view=d.go;render();return window.scrollTo(0,0)}
+  if(d.qq){const el=$('#q-'+d.qq);el.value=Math.max(1,(parseInt(el.value)||0)+ +d.v);return}
+  if(d.modo){modo=d.modo;return render()}
+  if(d.cat){filtro=d.cat;return render()}
+  if(d.pers)return openSheet(d.pers);
+  if(d.add){const p=prod(d.add),q=Math.max(1,parseInt($('#q-'+d.add).value)||1);
+    const ex=cart().find(i=>i.cod===p.cod&&i.did==='surtido');ex?ex.q+=q:cart().push({cod:p.cod,nom:p.nom,pre:p.pre,did:'surtido',d:'Surtido',q});
+    save();renderHeader();if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}return toast(`Agregaste ${q} × ${p.nom} (surtido)`)}
+  if(d.deld){me.disenos=me.disenos.filter(x=>x.id!==d.deld);save();render();return toast('Diseño borrado')}
+  const ord=n=>S.orders.find(o=>o.n==n);
+  if(d.conf){const o=ord(d.conf);o.estado='Confirmado';usr(o.uid).puntos+=o.gana;save();render();return toast(`Pedido #${o.n} confirmado: +${o.gana} puntos`)}
+  if(d.canc){const o=ord(d.canc);o.estado='Cancelado';usr(o.uid).puntos+=o.canje;save();render();return toast(`Pedido #${o.n} cancelado`)}
+  if(d.entr){ord(d.entr).estado='Entregado';save();return render()}
+  if(d.aj){const v=parseInt($('#aj-'+d.aj).value)||0,u=usr(d.aj);u.puntos=Math.max(0,u.puntos+v);save();render();return toast(`${u.nombre}: ${u.puntos} puntos`)}
+  if(t.id==='nAdd'){const nom=$('#nNom').value.trim(),us=$('#nUser').value.trim().toLowerCase(),pw=$('#nPass').value;
+    if(!nom||!us||!pw)return toast('Completá los tres datos');if(S.users.some(u=>u.user===us))return toast('Ese usuario ya existe');
+    S.users.push({id:'u'+Date.now(),user:us,pass:pw,nombre:nom,rol:'cliente',puntos:0,disenos:[]});save();render();return toast('Cliente creado')}
+  if(t.id==='aumento'){const pc=parseFloat($('#pct').value)||0;S.prods.forEach(p=>p.pre=Math.round(p.pre*(1+pc/100)/50)*50);save();render();return toast(`Precios aumentados ${pc}% (redondeados a $50)`)}
+  if(t.id==='pAdd'){const cod=$('#pCod').value.trim().toUpperCase(),nom=$('#pNom').value.trim(),pre=parseFloat($('#pPre').value);
+    if(!cod||!nom||!pre)return toast('Completá código, producto y precio');if(prod(cod))return toast('Ese código ya existe');
+    S.prods.push({cod,nom,pre,cat:/^MD\d\d$/.test(cod)?cat(cod):'Otros',x2:false,activo:true});save();render();return toast('Artículo agregado')}
+  if(t.id==='cSave'){const n=id=>Math.max(0,parseFloat($(id).value)||0);
+    S.cfg={pesosPorPunto:n('#c1')||1,valorPunto:n('#c2'),minCanje:n('#c3'),topePct:Math.min(100,n('#c4')),whatsapp:$('#c5').value.replace(/\D/g,'')};save();render();return toast('Reglas guardadas')}
+});
+$('#app').addEventListener('input',e=>{const id=e.target.id;if(id==='busca'||id==='busca2'||id==='pBusca'){id==='pBusca'?pbusca=e.target.value:busca=e.target.value;const pos=e.target.selectionStart;render();const b=$('#'+id);b.focus();b.setSelectionRange(pos,pos)}});
+$('#app').addEventListener('change',e=>{
+  if(e.target.dataset.tipo){const c=e.target.dataset.tipo;cmode[c]=e.target.value;$('#c-'+c).outerHTML=card(prod(c));return $('#c-'+c+' select').focus()}
+  if(e.target.id==='upPage')return upload(e.target.files[0],()=>render());
+  const d=e.target.dataset,c=d.pre||d.x2||d.act;if(!c)return;const p=prod(c);
+  if(d.pre)p.pre=Math.max(0,parseFloat(e.target.value)||0);if(d.x2)p.x2=e.target.checked;if(d.act)p.activo=e.target.checked;save();toast(`${p.cod} actualizado`);
+});
+}
+</script>
+</body>
+</html>
