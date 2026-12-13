@@ -658,9 +658,11 @@ function confirmRev(){
 }
 // ---------- remito ----------
 const r4=n=>String(n).padStart(4,'0');
+// el remito suma por artículo: 10 + 10 + 10 de distintos diseños = 30
+const agg=l=>{const m=new Map();for(const i of l){const k=i.cod+'|'+i.pre,x=m.get(k);x?x.q+=i.q:m.set(k,{cod:i.cod,nom:i.nom,pre:i.pre,q:i.q})}return [...m.values()]};
 function remitoTxt(o){
   const r=o.remito,u=usr(o.uid);
-  return `*MILDOMES · Remito N° ${r4(r.n)}*\nCliente: ${u?.nombre}\nFecha: ${fecha(r.fecha)} · Pedido #${o.n}\n\n`+r.items.map(i=>`${i.q} x ${i.cod} ${i.nom}${i.d&&i.d!=='Surtido'?' · '+i.d:i.d==='Surtido'?' (surtido)':''} — ${money(i.pre)} = ${money(i.pre*i.q)}`).join('\n')+(r.desc?`\nDescuento por puntos: -${money(r.desc)}`:'')+`\n*TOTAL: ${money(r.total)}*`+(r.falt.length?`\n\nNo incluido en esta entrega:\n`+r.falt.map(i=>`- ${i.q} x ${i.cod} ${i.nom} · ${i.d}`).join('\n'):'')+`\n\nSumaste ${o.gana} puntos. ¡Gracias!`;
+  return `*MILDOMES · Remito N° ${r4(r.n)}*\nCliente: ${u?.nombre}\nFecha: ${fecha(r.fecha)} · Pedido #${o.n}\n\n`+agg(r.items).map(i=>`${i.q} x ${i.cod} ${i.nom} — ${money(i.pre)} = ${money(i.pre*i.q)}`).join('\n')+(r.desc?`\nDescuento por puntos: -${money(r.desc)}`:'')+`\n*TOTAL: ${money(r.total)}*`+(r.falt.length?`\n\nNo incluido en esta entrega:\n`+agg(r.falt).map(i=>`- ${i.q} x ${i.cod} ${i.nom}`).join('\n'):'')+`\n\nSumaste ${o.gana} puntos. ¡Gracias!`;
 }
 function openRemito(n){
   const o=S.orders.find(x=>x.n===n),r=o.remito,u=usr(o.uid),adm=me.rol==='admin';
@@ -670,9 +672,9 @@ function openRemito(n){
    <div class="rh"><img src="logo-red.png" alt="Mildomes"><h3>Remito</h3><div class="n">N° ${r4(r.n)}<br><span style="font-weight:400;font-size:12px">Pedido #${o.n}</span></div></div>
    <div class="rc"><div><span>Cliente:</span>${esc(u?.nombre||'')}</div><div><span>Fecha:</span>${fecha(r.fecha)}</div></div>
    <table><thead><tr><th>Cantidad</th><th>Código</th><th>Detalle</th><th>Parcial</th><th>Importe</th></tr></thead>
-   <tbody>${r.items.map(i=>`<tr><td class="c">${i.q}</td><td class="c">${esc(i.cod)}</td><td>${esc(i.nom)}${i.d?` · ${esc(i.d)}`:''}</td><td class="r">${money(i.pre)}</td><td class="r">${money(i.pre*i.q)}</td></tr>`).join('')}</tbody>
+   <tbody>${agg(r.items).map(i=>`<tr><td class="c">${i.q}</td><td class="c">${esc(i.cod)}</td><td>${esc(i.nom)}</td><td class="r">${money(i.pre)}</td><td class="r">${money(i.pre*i.q)}</td></tr>`).join('')}</tbody>
    <tfoot>${r.desc?`<tr><td colspan="4" class="r">Subtotal</td><td class="r">${money(r.sub)}</td></tr><tr><td colspan="4" class="r">Descuento por puntos</td><td class="r">−${money(r.desc)}</td></tr>`:''}<tr><td colspan="4" class="r">TOTAL</td><td class="r">${money(r.total)}</td></tr></tfoot></table>
-   ${r.falt.length?`<div class="pend"><b>Entrega incompleta · no incluido:</b>${r.falt.map(i=>`${i.q} × ${esc(i.cod)} ${esc(i.nom)} · ${esc(i.d)}`).join('<br>')}</div>`:''}
+   ${r.falt.length?`<div class="pend"><b>Entrega incompleta · no incluido:</b>${agg(r.falt).map(i=>`${i.q} × ${esc(i.cod)} ${esc(i.nom)}`).join('<br>')}</div>`:''}
   </div>
   <div class="rbtn">${adm?`<a href="https://wa.me/${tel}?text=${encodeURIComponent(remitoTxt(o))}" target="_blank" rel="noopener">Enviar al cliente por WhatsApp</a>`:''}<button id="remCopy" style="background:var(--card)">Copiar remito</button><button id="remPrint" style="background:var(--card)">Imprimir o guardar PDF</button></div>
   ${adm&&!tel?`<p class="mut" style="margin:0">Este cliente no tiene WhatsApp cargado: al enviar vas a elegir el contacto. Cargalo en Clientes para que vaya directo.</p>`:''}
