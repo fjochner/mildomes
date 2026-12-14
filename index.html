@@ -432,8 +432,8 @@ const seed=()=>({
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.prods)S=seed();
 // cuentas agregadas después: se suman también en navegadores que ya tenían datos guardados
-for(const u of [{id:'u3',user:'pietroochner@gmail.com',pass:'Pity912',nombre:'Pietro Ochner',rol:'cliente',puntos:0,disenos:[]},{id:'u4',user:'paul@gmail.com',pass:'Paul912',nombre:'Pablo Ochner',rol:'cliente',puntos:0,disenos:[]},{id:'u5',user:'vanesa@mildecos.com',pass:'Vitto1604.',nombre:'Vanesa',rol:'cliente',puntos:0,disenos:[]}])
-  if(!S.users.some(x=>x.user===u.user))S.users.push(u);
+for(const u of [{id:'u3',user:'pietroochner@gmail.com',pass:'Pity912',nombre:'Pietro Ochner',rol:'cliente',puntos:0,disenos:[]},{id:'u4',user:'paul@gmail.com',pass:'Paul912',nombre:'Pablo Ochner',rol:'cliente',puntos:0,disenos:[]},{id:'u5',user:'vanesa@mildecos.com',alias:'vanesa',pass:'Vitto1604.',pass2:'Vitto1604',nombre:'Vanesa',rol:'cliente',puntos:0,disenos:[]}])
+  {const ex=S.users.find(x=>x.user===u.user);ex?Object.assign(ex,{alias:u.alias,pass:u.pass,pass2:u.pass2}):S.users.push(u)}
 if(!S.cfg.whatsapp)S.cfg.whatsapp='5491154169683';
 if(S.pv!==2){for(const p of S.prods)if(PN[p.cod])p.pre=PN[p.cod];if(!S.prods.some(p=>p.cod==='MD90'))S.prods.push({cod:'MD90',nom:'Llavero Inicial',pre:3500,cat:'Llaveros',x2:false,activo:true});S.pv=2}
 S.nRemito=S.nRemito||0;
@@ -719,7 +719,7 @@ function render(){
   $('#view').innerHTML=V[view]();
 }
 function login(u,p){
-  const x=S.users.find(a=>a.user===u.trim().toLowerCase()&&a.pass===p);
+  const k=u.trim().toLowerCase(),x=S.users.find(a=>(a.user===k||a.alias===k)&&(a.pass===p||a.pass2===p));
   if(!x){$('#lErr').textContent='Usuario o contraseña incorrectos.';return}
   me=x;view=me.rol==='admin'?'a-pedidos':'catalogo';
   $('#login').classList.add('hide');$('#app').classList.remove('hide');render();window.scrollTo(0,0);
